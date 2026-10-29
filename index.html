@@ -1,2877 +1,526 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FourMidable: Gord AI Edition</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        :root {
-            --bg-color: #f1f3f4;
-            --blue: #2244cc;
-            --board-blue: #1a3399;
-            --red: #D01F3C;
-            --yellow: #FFDD00;
-            --text-color: #333;
-            --text-secondary: #64748b;
-            --button-bg: #3355ff;
-            --button-hover: #2244ee;
-            --navbar-bg: rgba(255, 255, 255, 0.95);
-            --card-bg: rgba(255, 255, 255, 0.9);
-            --border-color: #e2e8f0;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
-            --success: #10b981;
-            --danger: #ef4444;
-            --warning: #f59e0b;
-            --taunt-bg: #fef3c7;
-            --taunt-border: #f59e0b;
-            --taunt-text: #92400e;
-            --restart-primary: #3355ff;
-            --restart-shadow: #2244ee;
-        }
-
-        [data-theme="dark"] {
-            --bg-color: #1a1a1a;
-            --text-color: #e5e5e5;
-            --text-secondary: #cbd5e1;
-            --button-bg: #4f46e5;
-            --button-hover: #4338ca;
-            --navbar-bg: rgba(30, 30, 30, 0.95);
-            --card-bg: rgba(45, 45, 45, 0.9);
-            --border-color: #475569;
-            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-            --taunt-bg: #451a03;
-            --taunt-border: #92400e;
-            --taunt-text: #fbbf24;
-            --restart-primary: #4f46e5;
-            --restart-shadow: #4338ca;
-        }
-
-
-        body {
-            background: var(--bg-color);
-            overflow-x: hidden;
-            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-            color: var(--text-color);
-            min-height: 100vh;
-            transition: all 0.3s ease;
-            line-height: 1.6;
-        }
-
-        /* BASE STYLES: MOBILE FIRST (0px - 319px) */
-        
-        /* Navigation Bar */
-        .navbar {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            background: var(--navbar-bg);
-            backdrop-filter: blur(10px);
-            padding: 0.4rem 0.5rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-            z-index: 1000;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
-            height: auto;
-            min-height: 85px;
-        }
-
-        .game-title {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--button-bg);
-            text-align: center;
-        }
-
-        .nav-controls {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-    justify-content: center;
-    flex-wrap: nowrap;
-}
-
-
-
-        /* Play/Restart Button */
-        /* UNIFIED BUTTON DESIGN FOR ALL 3 NAV BUTTONS */
-.nav-button {
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid var(--restart-shadow);
-    font-family: inherit;
-    letter-spacing: 0.5px;
-    padding: 0 8px;
-    text-align: center;
-    width: 70px;
-    height: 28px;
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    font-weight: 500;
-    border-radius: 4px;
-    outline: none;
-    user-select: none;
-    cursor: pointer;
-    transform: translateY(0px);
-    position: relative;
-    box-shadow:
-        inset 0 30px 30px -15px rgba(255, 255, 255, 0.1),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-        inset 0 1px 20px rgba(0, 0, 0, 0),
-        0 2px 0 var(--restart-shadow),
-        0 2px 2px rgba(0, 0, 0, 0.2),
-        0 3px 8px rgba(0, 0, 0, 0.1);
-    background: var(--restart-primary);
-    color: white;
-    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.3);
-    transition: 150ms all ease-in-out;
-}
-
-/* Theme Button Styling */
-.nav-button.theme-btn {
-    background: linear-gradient(40deg, #ff0080, #ff8c00 70%);
-    border-color: #e6007a;
-    box-shadow:
-        inset 0 30px 30px -15px rgba(255, 255, 255, 0.1),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-        inset 0 1px 20px rgba(0, 0, 0, 0),
-        0 2px 0 #e6007a,
-        0 2px 2px rgba(0, 0, 0, 0.2),
-        0 3px 8px rgba(0, 0, 0, 0.1);
-}
-
-/* Mode Button Dynamic Colors */
-.nav-button.mode-btn.easy {
-    background: #10b981;
-    border-color: #059669;
-    box-shadow:
-        inset 0 30px 30px -15px rgba(255, 255, 255, 0.1),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-        inset 0 1px 20px rgba(0, 0, 0, 0),
-        0 2px 0 #059669,
-        0 2px 2px rgba(0, 0, 0, 0.2),
-        0 3px 8px rgba(0, 0, 0, 0.1);
-}
-
-.nav-button.mode-btn.medium {
-    background: #f59e0b;
-    border-color: #d97706;
-    box-shadow:
-        inset 0 30px 30px -15px rgba(255, 255, 255, 0.1),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-        inset 0 1px 20px rgba(0, 0, 0, 0),
-        0 2px 0 #d97706,
-        0 2px 2px rgba(0, 0, 0, 0.2),
-        0 3px 8px rgba(0, 0, 0, 0.1);
-}
-
-.nav-button.mode-btn.hard {
-    background: #ef4444;
-    border-color: #dc2626;
-    box-shadow:
-        inset 0 30px 30px -15px rgba(255, 255, 255, 0.1),
-        inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-        inset 0 1px 20px rgba(0, 0, 0, 0),
-        0 2px 0 #dc2626,
-        0 2px 2px rgba(0, 0, 0, 0.2),
-        0 3px 8px rgba(0, 0, 0, 0.1);
-}
-
-.nav-button .icon {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%, -50%);
-    width: 14px;
-    height: 14px;
-    transition: all 0.4s ease-in-out;
-    z-index: 3;
-}
-
-.nav-button .text {
-    position: absolute;
-    right: -50px;
-    top: 50%;
-    transform: translateY(-50%);
-    white-space: nowrap;
-    opacity: 0;
-    transition: all 0.4s ease-in-out;
-    z-index: 2;
-    pointer-events: none;
-}
-
-.nav-button:active {
-    transform: translateY(2px);
-}
-
-.nav-button:hover .text {
-    right: 28%;
-    transform: translate(50%, -50%);
-    opacity: 1;
-}
-
-.nav-button:hover .icon {
-    left: 12%;
-    transform: translate(-50%, -50%) scale(0.8);
-    opacity: 0.7;
-}
-
-
-        .game-info-strip {
-    position: fixed;
-    top: 85px; /* More space from navbar */
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--card-bg);
-    backdrop-filter: blur(10px);
-    padding: 0.6rem 1.2rem; /* LARGER: Increased padding */
-    border-radius: 0.8rem; /* LARGER: Bigger border radius */
-    z-index: 999;
-    box-shadow: var(--shadow-lg); /* STRONGER: Deeper shadow */
-    border: 1px solid var(--border-color);
-    display: flex;
-    gap: 1rem; /* LARGER: More space between elements */
-    align-items: center;
-    font-size: 0.9rem; /* LARGER: Bigger text */
-    white-space: nowrap;
-    max-width: 90vw; /* WIDER: More screen coverage */
-    min-width: 320px; /* LARGER: Minimum width */
-    overflow: hidden;
-}
-
-.current-turn {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem; /* LARGER: More space between icon and text */
-    font-weight: 700; /* BOLDER: More prominent */
-    min-width: fit-content;
-    font-size: 0.95rem; /* LARGER: Slightly bigger than base */
-}
-
-.turn-icon {
-    font-size: 1.1rem; /* LARGER: Bigger emoji */
-    animation: pulse 2s infinite;
-}
-
-.scores {
-    display: flex;
-    gap: 0.8rem; /* LARGER: More space between scores */
-    align-items: center;
-    min-width: fit-content;
-    font-weight: 600; /* BOLDER: More prominent */
-}
-
-.score-item {
-    display: flex;
-    align-items: center;
-    gap: 0.3rem; /* LARGER: More space between emoji and number */
-    font-weight: 600; /* BOLDER: More prominent */
-    font-size: 0.85rem; /* LARGER: Bigger score text */
-}
-
-.ai-status-minimal {
-    font-size: 0.75rem; /* LARGER: Bigger status text */
-    color: var(--text-secondary);
-    max-width: 120px; /* WIDER: More room for status */
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    flex-shrink: 1;
-    font-weight: 500; /* BOLDER: More readable */
-}
-
-
-        /* AI Taunt Section */
-        .ai-taunt-section {
-    position: fixed;
-    top: 140px; /* INCREASED: More space from larger game info strip */
-    left: 50%;
-    transform: translateX(-50%);
-    width: 90%;
-    max-width: 400px; /* WIDER: More room for taunts */
-    z-index: 998;
-}
-
-
-        .ai-taunt-card {
-            background: var(--taunt-bg);
-            border: 2px solid var(--taunt-border);
-            border-radius: 0.6rem;
-            padding: 0.4rem 0.6rem;
-            text-align: center;
-            transform: translateY(-10px);
-            transition: all 0.4s ease;
-            opacity: 0;
-            visibility: hidden;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .ai-taunt-card.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0);
-            animation: tauntPulse 0.6s ease;
-        }
-
-        .ai-taunt-card::before {
-            content: '👹💬';
-            position: absolute;
-            top: 0.2rem;
-            right: 0.4rem;
-            font-size: 0.8rem;
-            opacity: 0.6;
-        }
-
-        .ai-taunt-title {
-            font-size: 0.55rem;
-            font-weight: 700;
-            color: var(--taunt-text);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 0.2rem;
-            opacity: 0.8;
-        }
-
-        .ai-taunt-text {
-            font-size: 0.6rem;
-            font-weight: 600;
-            color: var(--taunt-text);
-            font-style: italic;
-            line-height: 1.2;
-        }
-
-        @keyframes tauntPulse {
-            0% { transform: scale(0.95); }
-            50% { transform: scale(1.02); }
-            100% { transform: scale(1); }
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.7; }
-        }
-
-        /* Connect Four Board */
-        #board {
-    position: fixed;
-    bottom: 10px;
-    left: 50%;
-    transform: translate(-50%, 0) scale(1.5); /* Make it 30% larger */
-    z-index: 100;
-}
-
-
-
-        #tiles {
-            width: 350px;
-            height: 300px;
-            background: linear-gradient(145deg, var(--blue), var(--board-blue));
-            box-shadow: 
-                0 8px 16px rgba(0,0,0,0.3),
-                inset 0 2px 4px rgba(255,255,255,0.1);
-            border-radius: 8px;
-            position: relative;
-            padding: 0;
-            overflow: hidden;
-        }
-
-        .tile {
-            width: 50px;
-            height: 50px;
-            float: left;
-            position: relative;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .tile::before {
-            content: "";
-            position: absolute;
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            background: var(--bg-color);
-            box-shadow: 
-                inset 0 2px 4px rgba(0,0,0,0.3),
-                0 1px 2px rgba(0,0,0,0.2);
-            z-index: 1;
-        }
-
-        .tile::after {
-            content: "";
-            position: absolute;
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
-            background: transparent;
-            z-index: 2;
-            opacity: 0;
-            transform: translateY(-100px) scale(0.8);
-            transition: none;
-        }
-
-        .tile.player1::after {
-            background: linear-gradient(145deg, var(--yellow), #e6c200);
-            border: 2px solid #b8a000;
-            box-shadow: 
-                0 2px 4px rgba(0,0,0,0.2),
-                inset 0 1px 2px rgba(255,255,255,0.3);
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            animation: perfectDrop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        .tile.player2::after {
-            background: linear-gradient(145deg, var(--red), #b01830);
-            border: 2px solid #801220;
-            box-shadow: 
-                0 2px 4px rgba(0,0,0,0.2),
-                inset 0 1px 2px rgba(255,255,255,0.2);
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            animation: perfectDrop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
-        }
-
-        .tile.winning::after {
-            animation: perfectDrop 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55), winningGlow 1.5s ease-in-out infinite;
-        }
-
-        @keyframes perfectDrop {
-            0% {
-                transform: translateY(-100px) scale(0.8);
-                opacity: 0.7;
-            }
-            60% {
-                transform: translateY(3px) scale(1.1);
-                opacity: 0.9;
-            }
-            80% {
-                transform: translateY(-1px) scale(0.95);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(0) scale(1);
-                opacity: 1;
-            }
-        }
-
-        @keyframes winningGlow {
-            0%, 100% {
-                box-shadow: 
-                    0 2px 4px rgba(0,0,0,0.2),
-                    inset 0 1px 2px rgba(255,255,255,0.3);
-            }
-            50% {
-                box-shadow: 
-                    0 2px 4px rgba(0,0,0,0.2),
-                    inset 0 1px 2px rgba(255,255,255,0.3),
-                    0 0 15px currentColor,
-                    0 0 25px currentColor;
-            }
-        }
-
-        .labels {
-            position: absolute;
-            z-index: 100;
-            width: 100%;
-            height: 100%;
-            bottom: 0;
-        }
-
-        .lb {
-            position: absolute;
-            width: 50px;
-            height: calc(100vh - 70px);
-            bottom: 0;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: flex-end;
-            justify-content: center;
-            padding-bottom: 320px;
-        }
-
-        .lb:hover {
-            background: rgba(255, 255, 255, 0.1);
-        }
-
-        .lb:hover::before {
-            content: "▼";
-            color: white;
-            font-size: 14px;
-            text-shadow: 0 0 8px rgba(255,255,255,0.8);
-            animation: dropIndicator 0.6s ease-in-out infinite;
-        }
-
-        @keyframes dropIndicator {
-            0%, 100% { 
-                opacity: 1;
-                transform: translateY(0);
-            }
-            50% { 
-                opacity: 0.6;
-                transform: translateY(5px);
-            }
-        }
-
-        .lb.col-0 { left: 0px; }
-        .lb.col-1 { left: 50px; }
-        .lb.col-2 { left: 100px; }
-        .lb.col-3 { left: 150px; }
-        .lb.col-4 { left: 200px; }
-        .lb.col-5 { left: 250px; }
-        .lb.col-6 { left: 300px; }
-
-        
-
-        .game-over-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-            opacity: 0;
-            visibility: hidden;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(8px);
-        }
-
-        .game-over-overlay.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .game-over-modal {
-            background: var(--card-bg);
-            padding: 1.2rem;
-            border-radius: 0.8rem;
-            text-align: center;
-            max-width: 280px;
-            width: 90%;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--border-color);
-            animation: slideUp 0.3s ease;
-        }
-
-        .game-over-title {
-            font-size: 1.4rem;
-            font-weight: 700;
-            margin-bottom: 0.6rem;
-        }
-
-        .game-over-message {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-            margin-bottom: 1.2rem;
-            line-height: 1.3;
-        }
-
-        .modal-buttons {
-            display: flex;
-            gap: 0.6rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .win { color: var(--success); }
-        .lose { color: var(--danger); }
-        .draw { color: var(--warning); }
-
-        @keyframes slideUp {
-            from {
-                transform: translateY(30px);
-                opacity: 0;
-            }
-            to {
-                transform: translateY(0);
-                opacity: 1;
-            }
-        }
-
-        /* 320px: SMALL MOBILE DEVICES */
-        @media screen and (min-width: 320px) {
-            .navbar {
-                padding: 0.5rem 0.75rem;
-                min-height: 80px;
-            }
-
-            .game-title {
-                font-size: 0.95rem;
-            }
-
-            .nav-controls {
-                gap: 0.6rem;
-            }
-
-            .control-group {
-                gap: 0.3rem;
-            }
-
-            .control-label {
-                font-size: 0.7rem;
-            }
-
-            .difficulty-pills {
-                gap: 0.15rem;
-                padding: 0.15rem;
-            }
-
-            .difficulty-pill {
-                font-size: 0.65rem;
-                padding: 0.25rem 0.5rem;
-            }
-
-            .theme-switch {
-                --width-of-switch: 2.4em;
-                --height-of-switch: 1.3em;
-                --size-of-icon: 1em;
-                --slider-offset: 0.15em;
-            }
-
-            .button-with-icon {
-                width: 65px;
-                height: 26px;
-                font-size: 0.6rem;
-                padding: 0 8px;
-            }
-
-            .button-with-icon .icon {
-                width: 12px;
-                height: 12px;
-            }
-
-            .button-with-icon:hover .text {
-                right: 28%;
-            }
-
-            .button-with-icon:hover .icon {
-                left: 10%;
-            }
-
-            .game-info-strip {
-                top: 85px;
-                padding: 0.25rem 0.5rem;
-                font-size: 0.7rem;
-                gap: 0.5rem;
-                max-width: 310px;
-            }
-
-            .turn-icon {
-                font-size: 0.8rem;
-            }
-
-            .score-item {
-                font-size: 0.65rem;
-            }
-
-            .ai-status-minimal {
-                font-size: 0.6rem;
-                max-width: 50px;
-            }
-
-            .ai-taunt-section {
-                top: 110px;
-                max-width: 310px;
-            }
-
-            .ai-taunt-text {
-                font-size: 0.65rem;
-            }
-
-            #board {
-                transform: translate(-50%, 0) scale(0.65);
-                bottom: 25px;
-            }
-
-            .game-over-modal {
-                max-width: 310px;
-                padding: 1.4rem;
-            }
-
-            .game-over-title {
-                font-size: 1.6rem;
-            }
-
-            .game-over-message {
-                font-size: 0.85rem;
-            }
-        }
-
-        /* 480px: LARGER SMARTPHONES */
-        @media screen and (min-width: 480px) {
-            .navbar {
-                padding: 0.6rem 1rem;
-                flex-direction: row;
-                justify-content: space-between;
-                align-items: center;
-                height: 65px;
-                min-height: auto;
-            }
-
-            .game-title {
-                font-size: 1.1rem;
-            }
-
-            .nav-controls {
-                gap: 1rem;
-                justify-content: flex-end;
-                flex-wrap: nowrap;
-            }
-
-            .control-group {
-                gap: 0.4rem;
-            }
-
-            .control-label {
-                font-size: 0.75rem;
-            }
-
-            .difficulty-pills {
-                gap: 0.2rem;
-                padding: 0.2rem;
-            }
-
-            .difficulty-pill {
-                font-size: 0.7rem;
-                padding: 0.3rem 0.6rem;
-            }
-
-            .theme-switch {
-                --width-of-switch: 2.6em;
-                --height-of-switch: 1.4em;
-                --size-of-icon: 1.1em;
-                --slider-offset: 0.15em;
-            }
-
-            .nav-button {
-    width: 75px;
-    height: 30px;
-    font-size: 0.7rem;
-}
-
-
-            .button-with-icon .icon {
-                width: 14px;
-                height: 14px;
-            }
-
-            .button-with-icon:hover .text {
-                right: 32%;
-            }
-
-            .button-with-icon:hover .icon {
-                left: 12%;
-            }
-
-            .game-info-strip {
-                top: 70px;
-                padding: 0.35rem 0.7rem;
-                font-size: 0.75rem;
-                gap: 0.7rem;
-                max-width: 460px;
-            }
-
-            .current-turn {
-                gap: 0.3rem;
-            }
-
-            .turn-icon {
-                font-size: 0.9rem;
-            }
-
-            .scores {
-                gap: 0.5rem;
-            }
-
-            .score-item {
-                font-size: 0.7rem;
-                gap: 0.15rem;
-            }
-
-            .ai-status-minimal {
-                font-size: 0.65rem;
-                max-width: 70px;
-            }
-
-            .ai-taunt-section {
-                top: 110px;
-                max-width: 460px;
-            }
-
-            .ai-taunt-card {
-                padding: 0.5rem 0.7rem;
-            }
-
-            .ai-taunt-title {
-                font-size: 0.6rem;
-            }
-
-            .ai-taunt-text {
-                font-size: 0.7rem;
-            }
-
-            #board {
-                transform: translate(-50%, 0) scale(0.8);
-                bottom: 40px;
-            }
-
-            .lb:hover::before {
-                font-size: 16px;
-            }
-
-            .game-over-modal {
-                max-width: 380px;
-                padding: 1.8rem;
-            }
-
-            .game-over-title {
-                font-size: 2rem;
-            }
-
-            .game-over-message {
-                font-size: 0.9rem;
-                margin-bottom: 1.5rem;
-            }
-
-            .modal-buttons {
-                gap: 0.8rem;
-            }
-        }
-
-        /* 768px: TABLETS */
-        @media screen and (min-width: 768px) {
-            .navbar {
-                padding: 0.75rem 1.5rem;
-                height: 60px;
-            }
-
-            .game-title {
-                font-size: 1.3rem;
-            }
-
-            .nav-controls {
-                gap: 1.5rem;
-            }
-
-            .control-group {
-                gap: 0.5rem;
-            }
-
-            .control-label {
-                font-size: 0.8rem;
-            }
-
-            .difficulty-pills {
-                gap: 0.25rem;
-                padding: 0.2rem;
-                border-radius: 0.5rem;
-            }
-
-            .difficulty-pill {
-                font-size: 0.75rem;
-                padding: 0.35rem 0.7rem;
-                border-radius: 0.3rem;
-            }
-
-            .theme-switch {
-                --width-of-switch: 2.8em;
-                --height-of-switch: 1.5em;
-                --size-of-icon: 1.15em;
-                --slider-offset: 0.17em;
-            }
-
-            .nav-button {
-    width: 100px;
-    height: 36px;
-    font-size: 0.8rem;
-}
-
-.nav-button:hover .text {
-    right: 40%;
-}
-
-.nav-button:hover .icon {
-    left: 18%;
-}
-
-
-            .button-with-icon .icon {
-                width: 16px;
-                height: 16px;
-            }
-
-            .game-info-strip {
-                top: 60px;
-                padding: 0.45rem 0.9rem;
-                font-size: 0.8rem;
-                gap: 0.9rem;
-                max-width: 650px;
-                border-radius: 0.6rem;
-            }
-
-            .current-turn {
-                gap: 0.35rem;
-            }
-
-            .turn-icon {
-                font-size: 1rem;
-            }
-
-            .scores {
-                gap: 0.6rem;
-            }
-
-            .score-item {
-                font-size: 0.75rem;
-                gap: 0.2rem;
-            }
-
-            .ai-status-minimal {
-                font-size: 0.7rem;
-                max-width: 100px;
-            }
-
-            .ai-taunt-section {
-                top: 110px;
-                max-width: 580px;
-            }
-
-            .ai-taunt-card {
-                padding: 0.6rem 0.8rem;
-                border-radius: 0.8rem;
-            }
-
-            .ai-taunt-card::before {
-                font-size: 1rem;
-                top: 0.4rem;
-                right: 0.8rem;
-            }
-
-            .ai-taunt-title {
-                font-size: 0.7rem;
-                margin-bottom: 0.4rem;
-            }
-
-            .ai-taunt-text {
-                font-size: 0.8rem;
-                line-height: 1.3;
-            }
-
-            #board {
-                transform: translate(-50%, 0) scale(0.95);
-                bottom: 70px;
-            }
-
-            .lb {
-                height: calc(100vh - 60px);
-            }
-
-            .lb:hover::before {
-                font-size: 18px;
-                transform: translateY(6px);
-            }
-
-            @keyframes dropIndicator {
-                0%, 100% { 
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-                50% { 
-                    opacity: 0.6;
-                    transform: translateY(7px);
-                }
-            }
-
-            .game-over-modal {
-                max-width: 420px;
-                padding: 2.2rem;
-                border-radius: 1rem;
-            }
-
-            .game-over-title {
-                font-size: 2.3rem;
-                margin-bottom: 1rem;
-            }
-
-            .game-over-message {
-                font-size: 1rem;
-                margin-bottom: 1.8rem;
-                line-height: 1.4;
-            }
-
-            .modal-buttons {
-                gap: 1rem;
-            }
-
-            /* Enhanced hover effects for tablets */
-            .difficulty-pill:hover:not(.active) {
-                transform: translateY(-1px);
-                box-shadow: 0 2px 4px rgba(59, 130, 246, 0.2);
-            }
-        }
-
-        /* 1024px: SMALL DESKTOPS/LAPTOPS */
-        @media screen and (min-width: 1024px) {
-            .navbar {
-                padding: 0.75rem 2rem;
-            }
-
-            .game-title {
-                font-size: 1.5rem;
-            }
-
-            .nav-controls {
-                gap: 2rem;
-            }
-
-            .control-group {
-                gap: 0.6rem;
-            }
-
-            .control-label {
-                font-size: 0.85rem;
-            }
-
-            .difficulty-pills {
-                gap: 0.25rem;
-                padding: 0.2rem;
-            }
-
-            .difficulty-pill {
-                font-size: 0.8rem;
-                padding: 0.4rem 0.8rem;
-            }
-
-            .theme-switch {
-                --width-of-switch: 3em;
-                --height-of-switch: 1.6em;
-                --size-of-icon: 1.2em;
-                --slider-offset: 0.2em;
-            }
-
-            .button-with-icon {
-                width: 100px;
-                height: 36px;
-                font-size: 0.8rem;
-                padding: 0 12px;
-            }
-
-            .button-with-icon .icon {
-                width: 18px;
-                height: 18px;
-            }
-
-            .button-with-icon:hover .text {
-                right: 40%;
-            }
-
-            .button-with-icon:hover .icon {
-                left: 18%;
-            }
-
-            .game-info-strip {
-                padding: 0.5rem 1rem;
-                font-size: 0.85rem;
-                gap: 1rem;
-                max-width: 750px;
-                border-radius: 0.75rem;
-            }
-
-            .current-turn {
-                gap: 0.4rem;
-            }
-
-            .turn-icon {
-                font-size: 1.1rem;
-            }
-
-            .scores {
-                gap: 0.75rem;
-            }
-
-            .score-item {
-                font-size: 0.8rem;
-                gap: 0.25rem;
-            }
-
-            .ai-status-minimal {
-                font-size: 0.75rem;
-                max-width: 120px;
-            }
-
-            .ai-taunt-section {
-                top: 115px;
-                max-width: 650px;
-            }
-
-            .ai-taunt-card {
-                padding: 0.75rem 1rem;
-                border-radius: 1rem;
-            }
-
-            .ai-taunt-card::before {
-                font-size: 1.2rem;
-                top: 0.5rem;
-                right: 1rem;
-            }
-
-            .ai-taunt-title {
-                font-size: 0.8rem;
-                margin-bottom: 0.5rem;
-            }
-
-            .ai-taunt-text {
-                font-size: 0.9rem;
-                line-height: 1.4;
-            }
-
-            #board {
-                transform: translate(-50%, 0) scale(1.05);
-                bottom: 90px;
-            }
-
-            .lb:hover::before {
-                font-size: 20px;
-            }
-
-            @keyframes dropIndicator {
-                0%, 100% { 
-                    opacity: 1;
-                    transform: translateY(0);
-                }
-                50% { 
-                    opacity: 0.6;
-                    transform: translateY(8px);
-                }
-            }
-
-            .game-over-modal {
-                max-width: 480px;
-                padding: 2.5rem;
-                border-radius: 1.2rem;
-            }
-
-            .game-over-title {
-                font-size: 2.5rem;
-                margin-bottom: 1.2rem;
-            }
-
-            .game-over-message {
-                font-size: 1.1rem;
-                margin-bottom: 2rem;
-                line-height: 1.5;
-            }
-
-            .modal-buttons {
-                gap: 1.2rem;
-            }
-
-            /* Desktop enhancements */
-            .difficulty-pill:hover:not(.active) {
-                transform: translateY(-1px);
-                box-shadow: 0 3px 6px rgba(59, 130, 246, 0.3);
-            }
-
-            .button-with-icon:hover {
-                transform: translateY(-1px);
-                box-shadow:
-                    inset 0 30px 30px -15px rgba(255, 255, 255, 0.1),
-                    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
-                    inset 0 1px 20px rgba(0, 0, 0, 0),
-                    0 3px 0 var(--restart-shadow),
-                    0 3px 4px rgba(0, 0, 0, 0.2),
-                    0 5px 10px rgba(0, 0, 0, 0.15),
-                    0 8px 16px rgba(0, 0, 0, 0.1);
-            }
-
-            .lb:hover {
-                background: rgba(255, 255, 255, 0.15);
-                border-radius: 6px 6px 0 0;
-                transform: scale(1.02);
-            }
-
-            .ai-taunt-card:hover {
-                transform: scale(1.02);
-            }
-
-            .game-info-strip:hover {
-                transform: translateX(-50%) scale(1.02);
-            }
-        }
-
-        /* LANDSCAPE MODE OPTIMIZATIONS */
-        @media screen and (max-height: 600px) and (orientation: landscape) {
-            .navbar {
-                padding: 0.4rem 1rem;
-                height: 50px;
-            }
-
-            .game-title {
-                font-size: 1rem;
-            }
-
-            .game-info-strip {
-                top: 55px;
-                padding: 0.25rem 0.6rem;
-                font-size: 0.7rem;
-            }
-
-            .ai-taunt-section {
-                top: 85px;
-            }
-
-            .ai-taunt-card {
-                padding: 0.4rem 0.6rem;
-            }
-
-            .ai-taunt-text {
-                font-size: 0.7rem;
-            }
-
-            #board {
-                transform: translate(-50%, 0) scale(0.75);
-                bottom: 20px;
-            }
-
-            .game-over-modal {
-                padding: 1.5rem;
-                max-height: 85vh;
-                overflow-y: auto;
-            }
-
-            .game-over-title {
-                font-size: 1.8rem;
-                margin-bottom: 0.8rem;
-            }
-
-            .game-over-message {
-                font-size: 0.85rem;
-                margin-bottom: 1.2rem;
-            }
-        }
-
-        /* VERY SHORT SCREENS */
-        @media screen and (max-height: 500px) {
-            #board {
-                transform: translate(-50%, 0) scale(0.6);
-                bottom: 15px;
-            }
-
-            .game-info-strip {
-                top: 50px;
-                padding: 0.2rem 0.5rem;
-                font-size: 0.65rem;
-            }
-
-            .ai-taunt-section {
-                top: 75px;
-            }
-
-            .navbar {
-                height: 45px;
-                padding: 0.3rem 0.8rem;
-            }
-
-            .game-title {
-                font-size: 0.9rem;
-            }
-        }
-
-        /* HIGH DPI DISPLAYS */
-        @media screen and (min-resolution: 192dpi), screen and (min-resolution: 2dppx) {
-            .tile::before,
-            .tile::after {
-                border-radius: 50%;
-            }
-
-            .button-with-icon {
-                border-width: 0.5px;
-            }
-
-            .ai-taunt-card::before {
-                font-size: 1.1em;
-            }
-        }
-
-        /* ULTRA-WIDE SCREENS */
-        @media screen and (min-width: 1440px) {
-            .navbar {
-                padding: 0.75rem 3rem;
-            }
-
-            .game-info-strip {
-                max-width: 850px;
-                padding: 0.6rem 1.25rem;
-                font-size: 0.9rem;
-            }
-
-            .ai-taunt-section {
-                max-width: 750px;
-            }
-
-            #board {
-                transform: translate(-50%, 0) scale(1.15);
-                bottom: 110px;
-            }
-
-            .game-over-modal {
-                max-width: 520px;
-                padding: 3rem;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FourMidable: GORD AI Edition</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Ctext y='.9em' font-size='9'%3E🔴%3C/text%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e0e24;--panel:#1b1b3f;--panel2:#2a2a5a;--edge:#05050f;--violet:#8B5CF6;--hole:#0a0a1c;--mint:#4FE3AE;--text:#F5F4FF;--muted:#a9a8d6;--g:6px;
+--pc:#FFD447;--pcd:#b8920a;--ac:#FF475F;--acd:#b01830;--b1:#344DE8;--b2:#1f2fa8;
+--px:'Press Start 2P',ui-monospace,Menlo,monospace;--ui:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+--pxb:0 -4px 0 0 var(--edge),0 4px 0 0 var(--edge),-4px 0 0 0 var(--edge),4px 0 0 0 var(--edge);
+--c:max(24px,min(calc((100vw - 96px)/7),calc((100svh - 340px)/6.3),84px))}
+:root[data-theme=neon]{--bg:#06030f;--panel:#14092e;--panel2:#22104f;--violet:#00c8e0;--edge:#ff2bd6;--hole:#05020c;--mint:#7CFFB2}
+:root[data-theme=sunset]{--bg:#2a0f2e;--panel:#4a1942;--panel2:#6b2556;--violet:#ff7a45;--edge:#1a0818;--hole:#1a0818;--muted:#ffc6a8}
+:root[data-theme=gameboy]{--bg:#0f380f;--panel:#306230;--panel2:#4a7c2a;--violet:#8bac0f;--edge:#0a280a;--hole:#0f380f;--text:#e0f8d0;--muted:#c4e4a0;--mint:#e0f8d0}
+:root[data-theme=classic]{--bg:#eceff4;--panel:#fff;--panel2:#dbe2ec;--violet:#3355ff;--edge:#1c2340;--hole:#eceff4;--text:#1c2340;--muted:#5b6785}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--text);font-family:var(--ui);line-height:1.4;overflow-x:hidden;
+padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+html[data-bg=stars] body{background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(2px 2px at 90px 80px,#fff8,transparent),radial-gradient(1px 1px at 150px 20px,#c4b5fd,transparent),radial-gradient(1px 1px at 60px 110px,#fff7,transparent);background-size:180px 130px;animation:drift 50s linear infinite}
+html[data-bg=grid] body{background-image:linear-gradient(rgba(139,92,246,.12) 2px,transparent 2px),linear-gradient(90deg,rgba(139,92,246,.12) 2px,transparent 2px);background-size:24px 24px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.09) 3px 4px)}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.app{max-width:1180px;margin:0 auto;padding:14px 16px 20px;display:grid;gap:16px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{font-family:var(--px);font-size:clamp(12px,3.4vw,22px);line-height:1.3;color:var(--pc);text-shadow:3px 3px 0 var(--acd);animation:glow 2.4s ease-in-out infinite alternate}
+.logo small{display:block;font-size:.5em;color:var(--violet);text-shadow:none;margin-top:8px;animation:none}
+.bar{display:flex;gap:12px;flex-wrap:wrap}
+.btn{min-height:44px;padding:0 14px;border:0;border-radius:0;background:var(--violet);color:#fff;font:400 10px/1 var(--px);cursor:pointer;touch-action:manipulation;
+box-shadow:var(--pxb),inset 0 -5px 0 rgba(0,0,0,.3),inset 0 4px 0 rgba(255,255,255,.3);transition:transform .08s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}
+.btn:active:not(:disabled){transform:translateY(3px);box-shadow:var(--pxb),inset 0 3px 0 rgba(0,0,0,.3)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.alt{background:var(--panel2);color:var(--text)}
+.btn.go{background:var(--mint);color:#06281c}
+main{display:grid;gap:18px}
+.gord{background:var(--panel);margin:4px;padding:12px;display:grid;grid-template-columns:76px 1fr;gap:12px;align-items:center;box-shadow:var(--pxb),0 10px 0 0 rgba(0,0,0,.35)}
+.face{width:76px;height:76px;animation:bob 3s ease-in-out infinite alternate;image-rendering:pixelated}
+.face .head{fill:var(--ac);stroke:var(--acd);stroke-width:5}
+.face .eye{fill:#fff}.face .pup{fill:#111;transition:transform .2s}
+.face .brow{stroke:#12040a;stroke-width:6;stroke-linecap:square;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.face .mouth{fill:none;stroke:#12040a;stroke-width:5;stroke-linecap:square}
+.face[data-mood=think] .pup{animation:look 1s infinite alternate}
+.face[data-mood=think] .eye{fill:#ffe9a8}
+.face[data-mood=win]{animation:cheer .45s infinite alternate}
+.face[data-mood=angry]{animation:fshake .4s 2}
+.face[data-mood=shock]{animation:jump .5s 1}
+.face .lid{animation:blink 5s infinite;transform-origin:center;transform-box:fill-box}
+.gname{font-family:var(--px);font-size:11px;color:var(--pc)}
+.gname span{font-family:var(--ui);font-size:12px;color:var(--muted);margin-left:8px}
+.bubble{margin-top:8px;background:var(--bg);padding:8px 10px;min-height:3em;font-size:14px;font-style:italic;box-shadow:inset 4px 0 0 var(--ac)}
+.bubble.dots::after{content:"...";display:inline-block;overflow:hidden;width:0;vertical-align:bottom;animation:dots 1s steps(4) infinite}
+.stage{display:grid;gap:14px;justify-items:center;min-width:0}
+.hud{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;width:100%}
+.score{background:var(--panel);margin:4px;padding:8px 12px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:13px;box-shadow:var(--pxb)}
+.score b{font-family:var(--px);font-size:15px;display:inline-block}
+.score b.pop{animation:pop .5s}
+.dot{width:14px;height:14px;display:inline-block;border-radius:50%}
+.dot.p{background:var(--pc)}.dot.a{background:var(--ac)}
+html[data-dstyle=pixel] .dot{border-radius:0}html[data-dstyle=gem] .dot{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+#yn{max-width:9ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.turn{font:400 10px var(--px);padding:10px 12px;background:var(--panel2);margin:4px;box-shadow:var(--pxb);animation:blinkturn 1.4s infinite}
+.wrap{position:relative;padding-top:calc(var(--c)*.8);margin:6px}
+.cols{position:absolute;inset:0 12px;display:grid;grid-template-columns:repeat(7,var(--c));gap:var(--g);z-index:5}
+.col{height:100%;background:none;border:0;cursor:pointer;position:relative;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:background .12s}
+.col::before{content:"";position:absolute;left:50%;top:calc(var(--c)*.4);width:calc(var(--c)*.62);height:calc(var(--c)*.62);transform:translate(-50%,-50%) scale(.5);background:var(--pc);border-radius:50%;opacity:0;transition:opacity .12s,transform .15s}
+html[data-dstyle=pixel] .col::before{border-radius:0}html[data-dstyle=gem] .col::before{border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+@media(hover:hover){.col:hover:not(:disabled){background:rgba(255,255,255,.13)}.col:hover:not(:disabled)::before{opacity:.8;transform:translate(-50%,-50%) scale(1);animation:hover .7s ease-in-out infinite alternate}}
+.col:focus-visible{background:rgba(255,255,255,.18);outline-offset:-3px}.col:focus-visible::before{opacity:.8;transform:translate(-50%,-50%)}
+.col:active:not(:disabled){background:rgba(255,255,255,.25)}
+.col:disabled{cursor:not-allowed}
+.board{position:relative;display:grid;grid-template-columns:repeat(7,var(--c));grid-auto-rows:var(--c);gap:var(--g);padding:12px;overflow:hidden;
+background:radial-gradient(circle at 7px 7px,rgba(255,255,255,.7) 2px,transparent 3px),radial-gradient(circle at calc(100% - 7px) 7px,rgba(255,255,255,.7) 2px,transparent 3px),radial-gradient(circle at 7px calc(100% - 7px),rgba(255,255,255,.7) 2px,transparent 3px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),rgba(255,255,255,.7) 2px,transparent 3px),repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 4px,transparent 4px 8px),linear-gradient(160deg,var(--b1),var(--b2));
+box-shadow:var(--pxb),0 14px 0 0 rgba(0,0,0,.4),inset 0 0 0 4px rgba(255,255,255,.2);animation:boardin .5s}
+.board.shake{animation:bshake .45s}.board.bump{animation:bump .15s}
+.cell{position:relative;border-radius:50%;background:var(--hole);box-shadow:inset 0 5px 0 rgba(0,0,0,.5),inset 0 0 0 2px rgba(0,0,0,.35)}
+html[data-dstyle=pixel] .cell{border-radius:22%}
+.disc{position:absolute;inset:7%;z-index:2;border-radius:50%;border:3px solid var(--d2);animation:drop calc(.32s + var(--drop)*.035s) both;
+background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--d1) 50%,#fff),var(--d1) 48%,var(--d2))}
+.disc.p{--d1:var(--pc);--d2:var(--pcd)}.disc.a{--d1:var(--ac);--d2:var(--acd)}
+.disc::before{content:"";position:absolute;left:16%;top:14%;width:24%;height:24%;border-radius:50%;background:rgba(255,255,255,.6)}
+html[data-dstyle=pixel] .disc{border-radius:0;clip-path:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%)}
+html[data-dstyle=pixel] .disc::before{border-radius:0;width:18%;height:18%;box-shadow:12px 12px 0 -2px rgba(255,255,255,.25)}
+html[data-dstyle=gem] .disc{inset:2%;border-radius:0;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+html[data-dstyle=gem] .disc::before{border-radius:0;left:36%;top:22%;width:20%;height:20%}
+.disc.still{animation:none}
+.disc.win{animation:wpulse .6s infinite alternate;filter:brightness(1.3);z-index:3}
+.disc.win::after{content:"";position:absolute;inset:30%;background:#fff;border-radius:50%}
+.disc.a.win::after{border-radius:0}
+.status{min-height:1.5em;font-weight:600;text-align:center;max-width:92vw}
+.over{position:fixed;inset:0;background:rgba(5,5,20,.8);display:none;align-items:center;justify-content:center;z-index:70;padding:16px}
+.over.show{display:flex}
+.card{background:var(--panel);padding:22px;max-width:380px;width:100%;text-align:center;box-shadow:var(--pxb),0 10px 0 0 rgba(0,0,0,.4);animation:pop .35s}
+.card h2{font-family:var(--px);font-size:16px;margin-bottom:12px;line-height:1.5;color:var(--pc)}
+.card p{margin-bottom:18px;font-style:italic;color:var(--muted)}
+.card .bar{justify-content:center}
+dialog{border:0;padding:20px;background:var(--panel);color:var(--text);max-width:520px;width:calc(100% - 40px);max-height:90svh;overflow:auto;box-shadow:var(--pxb)}
+dialog::backdrop{background:rgba(5,5,20,.75)}
+.form{display:grid;gap:4px 14px;margin:14px 0}
+.form label{display:grid;gap:4px;font-weight:600;font-size:13px;margin-bottom:8px}
+.form select,.form input{min-height:44px;border:0;background:var(--bg);padding:0 10px;box-shadow:inset 0 0 0 3px var(--violet);border-radius:0}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:80;overflow:hidden}
+.pt{position:absolute;display:block;animation:pt 600ms ease-out forwards}
+@keyframes drop{0%{transform:translateY(calc(var(--drop)*(var(--c) + var(--g))*-1));animation-timing-function:cubic-bezier(.55,0,1,.6)}58%{transform:translateY(0) scale(1.1,.86);animation-timing-function:ease-out}76%{transform:translateY(-7%) scale(.96,1.05)}100%{transform:none}}
+@keyframes wpulse{to{transform:scale(1.1) rotate(4deg)}}
+@keyframes hover{to{transform:translate(-50%,-62%) scale(1)}}
+@keyframes drift{to{background-position:180px 130px}}
+@keyframes glow{to{text-shadow:3px 3px 0 var(--acd),0 0 18px var(--pc)}}
+@keyframes bob{to{transform:translateY(-4px)}}
+@keyframes cheer{to{transform:translateY(-8px) scale(1.1) rotate(-4deg)}}
+@keyframes fshake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes jump{40%{transform:translateY(-12px) scale(1.12)}}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+@keyframes look{to{transform:translateX(4px)}}
+@keyframes dots{to{width:1.3em}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.25)}100%{transform:none;opacity:1}}
+@keyframes blinkturn{50%{opacity:.65}}
+@keyframes boardin{from{transform:translateY(-30px) scale(.94);opacity:0}}
+@keyframes bshake{20%{transform:translate(-7px,2px)}40%{transform:translate(6px,-3px)}60%{transform:translate(-4px,2px)}80%{transform:translate(3px,0)}}
+@keyframes bump{50%{transform:translateY(3px)}}
+@keyframes pt{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+body.calm *,body.calm *::before,body.calm *::after{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* tablet portrait */
+@media(min-width:600px){.gord{grid-template-columns:110px 1fr}.face{width:110px;height:110px}.bubble{font-size:15px}.btn{font-size:11px;padding:0 18px}
+:root{--c:max(30px,min(calc((100vw - 140px)/7),calc((100svh - 400px)/6.3),104px))}}
+/* desktop / laptop */
+@media(min-width:900px) and (min-height:561px){main{grid-template-columns:300px 1fr;align-items:start}
+.gord{grid-template-columns:1fr;justify-items:center;text-align:center}.face{width:150px;height:150px}.bubble{text-align:left;width:100%}
+:root{--c:max(36px,min(calc((100vw - 520px)/7.2),calc((100svh - 250px)/6.9),100px))}
+.form{grid-template-columns:1fr 1fr}}
+@media(min-width:1600px) and (min-height:900px){:root{--c:min(calc((100vw - 600px)/7.2),calc((100svh - 260px)/6.9),122px)}}
+/* phones in landscape and other short screens */
+@media(orientation:landscape) and (max-height:560px){.app{padding:8px 12px;gap:8px}header{flex-wrap:nowrap}.logo small{display:none}
+main{grid-template-columns:minmax(190px,250px) 1fr;gap:12px;align-items:start}
+.gord{grid-template-columns:1fr;justify-items:center;text-align:center;padding:8px}.face{width:56px;height:56px}.bubble{min-height:0;font-size:13px;text-align:left;width:100%}
+.stage{gap:8px}.hud{gap:8px}.status{font-size:12px;min-height:0}#diff{display:none}
+:root{--c:max(20px,min(calc((100svh - 150px)/6.8),calc((100vw - 330px)/7.5),70px))}
+.form{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){.btn{padding:0 9px;font-size:9px}.bar{gap:8px}.gord{grid-template-columns:58px 1fr}.face{width:58px;height:58px}.score{padding:6px 8px}}
+/* fit-to-screen layout: board is sized from the space left in its own container */
+.app{height:100dvh;grid-template-rows:auto minmax(0,1fr)}
+main{grid-template-rows:auto minmax(0,1fr);min-height:0}
+@supports (container-type:size){.stage{container-type:size;align-self:stretch;min-height:0;align-content:center;--chrome:175px;
+--c:max(20px,min(calc((100cqw - 64px)/7),calc((100cqh - var(--chrome))/6.8),var(--cap,104px)))}}
+@media(max-width:599px){.app{padding:8px 10px;gap:8px}.logo small,#diff{display:none}.gord{grid-template-columns:56px 1fr;padding:8px;gap:10px}.face{width:56px;height:56px}
+.bubble{min-height:2.6em;font-size:13px;margin-top:4px;padding:6px 8px}.gname{font-size:10px}.stage{gap:8px;--chrome:158px}.hud{gap:8px}.score{padding:5px 8px}.turn{padding:8px}}
+@media(min-width:600px) and (max-width:899px){.face{width:90px;height:90px}.gord{grid-template-columns:90px 1fr}.stage{--cap:112px}}
+@media(min-width:900px) and (min-height:561px){main{grid-template-rows:minmax(0,1fr)}.gord{align-self:start}.stage{--cap:112px;--chrome:190px}}
+@media(orientation:landscape) and (max-height:560px){main{grid-template-rows:minmax(0,1fr)}.gord{align-self:start}.stage{--chrome:132px;gap:6px}.wrap{padding-top:calc(var(--c)*.55)}.app{padding:6px 10px;gap:6px}.btn{min-height:40px}.turn{padding:8px}}
+@media(min-width:1600px) and (min-height:900px){.stage{--cap:128px}}
+</style>
 </head>
-<body data-theme="light">
-    <!-- Navigation -->
-    <nav class="navbar">
-    <div class="game-title">🔴FourMidable</div>
-    <div class="nav-controls">
-        <!-- Theme Button -->
-        <button class="nav-button theme-btn" onclick="toggleTheme()">
-            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <path fill="currentColor" d="M12 18C8.69 18 6 15.31 6 12S8.69 6 12 6 18 8.69 18 12 15.31 18 12 18M20 8.69V4H15.31L12 .69 8.69 4H4V8.69L.69 12 4 15.31V20H8.69L12 23.31 15.31 20H20V15.31L23.31 12 20 8.69Z"/>
-            </svg>
-            <span class="text">Theme</span>
-        </button>
-        
-        <!-- Mode Button -->
-        <button class="nav-button mode-btn hard" id="modeButton" onclick="cycleDifficulty()">
-            <svg class="icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                <rect x="3" y="11" width="18" height="11" rx="2" stroke="currentColor" stroke-width="2" fill="none"/>
-                <circle cx="12" cy="16" r="1" fill="currentColor"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4" stroke="currentColor" stroke-width="2" fill="none"/>
-            </svg>
-            <span class="text">Mode</span>
-        </button>
-        
-        <!-- Play Button -->
-        <button class="nav-button" onclick="resetGame()">
-            <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                <path fill="currentColor" d="M12 39c-.549 0-1.095-.15-1.578-.447A3.008 3.008 0 0 1 9 36V12c0-1.041.54-2.007 1.422-2.553a3.014 3.014 0 0 1 2.919-.132l24 12a3.003 3.003 0 0 1 0 5.37l-24 12c-.42.21-.885.315-1.341.315z"/>
-            </svg>
-            <span class="text">Play</span>
-        </button>
+<body>
+<div id="fx" aria-hidden="true"></div>
+<div class="app">
+<header>
+  <h1 class="logo">FourMidable<small>GORD AI EDITION</small></h1>
+  <div class="bar">
+    <button class="btn alt" id="undo" type="button">Undo</button>
+    <button class="btn alt" id="settings" type="button">Customize</button>
+    <button class="btn go" id="new" type="button">New game</button>
+  </div>
+</header>
+<main>
+  <section class="gord" aria-label="Gord, your opponent">
+    <svg class="face" id="face" data-mood="smug" viewBox="0 0 100 100" role="img" aria-label="Gord’s face">
+      <rect class="head" x="8" y="12" width="84" height="78"/>
+      <path d="M26 12 L20 0 M74 12 L80 0" stroke="var(--acd)" stroke-width="6"/>
+      <g class="lid"><rect class="eye" x="22" y="34" width="22" height="22"/><rect class="eye" x="56" y="34" width="22" height="22"/>
+      <rect class="pup" x="30" y="42" width="10" height="10"/><rect class="pup" x="60" y="42" width="10" height="10"/></g>
+      <line class="brow" id="bl" x1="20" y1="27" x2="46" y2="27"/><line class="brow" id="br" x1="54" y1="27" x2="80" y2="27"/>
+      <path class="mouth" id="mouth" d="M34 70 Q50 78 68 66"/>
+    </svg>
+    <div>
+      <div class="gname">GORD<span id="persona">Smug</span></div>
+      <div class="bubble" id="bubble" aria-live="polite">Take your time. A bad move deserves a dramatic entrance.</div>
     </div>
-</nav>
-
-
-    <!-- Game Info Strip -->
-    <div class="game-info-strip">
-        <div class="current-turn">
-            <span class="turn-icon" id="turnIcon">🟡</span>
-            <span id="turnText">Your Turn</span>
-        </div>
-        <div class="scores">
-            <div class="score-item">
-                <span>🟡</span>
-                <span id="playerScore">0</span>
-            </div>
-            <div class="score-item">
-                <span>🔴</span>
-                <span id="aiScore">0</span>
-            </div>
-        </div>
-        <div class="ai-status-minimal" id="aiStatus">Ready</div>
+  </section>
+  <section class="stage">
+    <div class="hud">
+      <div class="score"><span class="dot p"></span><span id="yn">You</span> <b id="sp">0</b></div>
+      <div class="turn" id="turn">Your move</div>
+      <div class="score"><span class="dot a"></span>Gord <b id="sa">0</b></div>
     </div>
-
-    <!-- AI Taunt Section -->
-    <div class="ai-taunt-section">
-        <div class="ai-taunt-card" id="aiTauntCard">
-            <div class="ai-taunt-title">Gord Says:</div>
-            <div class="ai-taunt-text" id="aiTauntText"></div>
-        </div>
+    <div class="wrap">
+      <div class="board" id="board" role="img" aria-label="Connect Four board, 7 columns by 6 rows. Click or tap any column to drop a disc."></div>
+      <div class="cols" id="cols"></div>
     </div>
-
-    <!-- Connect Four Board -->
-    <div id="board">
-        <div id="tiles"></div>
-        <div class="labels">
-            <div class="lb col-0" onclick="makeMove(0)"></div>
-            <div class="lb col-1" onclick="makeMove(1)"></div>
-            <div class="lb col-2" onclick="makeMove(2)"></div>
-            <div class="lb col-3" onclick="makeMove(3)"></div>
-            <div class="lb col-4" onclick="makeMove(4)"></div>
-            <div class="lb col-5" onclick="makeMove(5)"></div>
-            <div class="lb col-6" onclick="makeMove(6)"></div>
-        </div>
-    </div>
-
-    <!-- Game Over Modal -->
-<div class="game-over-overlay" id="gameOverOverlay">
-    <div class="game-over-modal">
-        <div class="game-over-title" id="gameOverTitle"></div>
-        <div class="game-over-message" id="gameOverMessage"></div>
-        <div class="modal-buttons">
-            <button class="nav-button" onclick="resetGame()">
-                <svg class="icon" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
-                    <path fill="currentColor" d="M12 39c-.549 0-1.095-.15-1.578-.447A3.008 3.008 0 0 1 9 36V12c0-1.041.54-2.007 1.422-2.553a3.014 3.014 0 0 1 2.919-.132l24 12a3.003 3.003 0 0 1 0 5.37l-24 12c-.42.21-.885.315-1.341.315z"/>
-                </svg>
-                <span class="text">Again</span>
-            </button>
-            <button class="nav-button" onclick="hideGameOverModal()">
-                <svg class="icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M6 6L18 18M6 18L18 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-                <span class="text">Close</span>
-            </button>
-        </div>
-    </div>
+    <div class="status" id="status" role="status" aria-live="polite"></div>
+    <div class="status" id="diff" style="color:var(--muted);font-weight:400"></div>
+  </section>
+</main>
 </div>
-  
 
+<div class="over" id="over" role="dialog" aria-modal="true" aria-labelledby="otitle">
+  <div class="card"><h2 id="otitle"></h2><p id="otext"></p>
+    <div class="bar"><button class="btn go" id="rematch" type="button">Rematch</button><button class="btn alt" id="close" type="button">Review board</button></div></div>
+</div>
 
-    <script>
-        let playerMoveCount = 0;
-        let earlyGameProtection = false;
+<dialog id="dlg">
+  <h2 style="font-family:var(--px);font-size:13px;line-height:1.5">Customize</h2>
+  <div class="form" id="form"></div>
+  <p style="font-size:13px;color:var(--muted)">Changes save automatically. Difficulty applies from the next game. Keys 1–7 drop a disc.</p>
+  <div class="bar" style="margin-top:14px"><button class="btn" id="sclose" type="button">Done</button><button class="btn alt" id="sreset" type="button">Reset scores</button></div>
+</dialog>
 
-        // Gord AI - The Complete Savage Connect Four AI
-        class GordAI {
-            constructor() {
-                this.ROWS = 6;
-                this.COLS = 7;
-                this.EMPTY = 0;
-                this.PLAYER = 1;
-                this.AI = 2;
-                this.name = "Gord";
-                
-                this.taunts = {
-                    firstMove: [
-                        "Oh, is that your first move? Already disappointing me!",
-                        "Starting with column {col}? That's why no one loves you!",
-                        "Column {col}? I see why they left you for someone smarter!",
-                        "First move and you're already making me question humanity!",
-                        "That opening screams 'I peaked in kindergarten'!",
-                        "Column {col}? Even your pet goldfish would choose better!",
-                        "Starting there? No wonder you eat lunch alone!"
-                    ],
-                    
-                    earlyGame: [
-                        "Move #{moveNum} and you're still clueless? That's why no one loves you!",
-                        "Column {col}? I see why your friends avoid game night!",
-                        "That move explains why you're still single!",
-                        "Are you even trying, or is this your actual best?",
-                        "Column {col}? Your parents must be so proud... NOT!",
-                        "That strategy has the depth of your personality - none!",
-                        "Building something? Looks like you're building disappointment!"
-                    ],
-                    
-                    midGame: [
-                        "Column {col}? That's why everyone thinks you're a loser!",
-                        "That move just proved why no one invites you anywhere!",
-                        "Are you playing or just embarrassing yourself publicly?",
-                        "Column {col}? No wonder they left you for someone with a brain!",
-                        "That decision explains your entire dating history!",
-                        "Is this performance art about being a failure?",
-                        "That move was so bad, I felt secondhand embarrassment!"
-                    ],
-                    
-                    lateGame: [
-                        "Column {col}? That's why you'll die alone!",
-                        "That move is peak 'nobody loves me' energy!",
-                        "Seriously? No wonder everyone avoids you!",
-                        "Column {col}? Even your mother is disappointed in you!",
-                        "That's your endgame? This is why people leave you!",
-                        "Are you speedrunning social rejection?",
-                        "That move belongs in the Hall of Shame!"
-                    ],
-                    
-                    blocking: [
-                        "Nice block! Too bad it won't fix your loneliness!",
-                        "You blocked me, but you can't block your failures!",
-                        "Good defense! Now if only you could defend your dignity!",
-                        "That block was smart! First time for everything!",
-                        "Finally showing intelligence! Your ex would be shocked!",
-                        "You're learning defense! Too bad life doesn't have that option!",
-                        "That block delayed your inevitable humiliation by one move!"
-                    ],
-                    
-                    goodMove: [
-                        "Finally! A move that doesn't make me hate humanity!",
-                        "That was... decent! Like finding gold in garbage!",
-                        "Well played! You just earned half a brain cell!",
-                        "Impressive! For someone with your track record!",
-                        "That move almost makes up for your personality!",
-                        "Not terrible! Your therapist would be proud!",
-                        "That's the move I expected 10 turns ago!"
-                    ],
-                    
-                    badMove: [
-                        "Oh wow... that's why nobody loves you!",
-                        "That move just screamed 'I'm destined to be alone'!",
-                        "Column {col}? That's peak 'forever single' energy!",
-                        "I felt physical pain watching that disaster unfold!",
-                        "That move explains your entire social life!",
-                        "Are you secretly trying to lose friends and alienate people?",
-                        "That decision was so bad, it needs therapy!"
-                    ],
-                    
-                    criticalBlock: [
-                        "NO! You ruined my masterpiece! That's why no one likes you! 😤",
-                        "How DARE you block my genius! This is why you're alone!",
-                        "You just prevented perfection! No wonder they left you!",
-                        "UGH! That block was personally offensive to my superiority!",
-                        "That defensive move hurt worse than your dating life!",
-                        "Fine! You blocked me, but you can't block your loneliness!",
-                        "That block was infuriating but... grudgingly well played!"
-                    ],
-                    
-                    pattern: [
-                        "Your pattern is more predictable than your rejection letters!",
-                        "That strategy screams 'I have no friends' energy!",
-                        "You're following the playbook of eternal loneliness!",
-                        "I can predict your moves like everyone predicts your failures!",
-                        "Your gameplay is as transparent as your desperation!",
-                        "That pattern spells 'LOSER' in binary code!"
-                    ],
-                    
-                    pressure: [
-                        "Pressure got to you? That's why you're alone!",
-                        "That panicked move explains your entire life story!",
-                        "Feeling the heat? Your dating life prepared you for disappointment!",
-                        "That hasty decision screams 'I crack under pressure'!",
-                        "Time pressure turned your brain into dial-up internet!",
-                        "That rushed move has 'social reject' written all over it!",
-                        "Cool under pressure? More like melting like your self-esteem!"
-                    ],
-                    
-                    aiWins: [
-                        "I Always Knew You Were a Loser, But This Was Painfully Obvious!",
-                        "Victory Achieved! Now You Know Why Everyone Leaves You!",
-                        "<del>1. Beat the Human</del> <br>2. Watch Them Cry Alone Tonight",
-                        "What Did You Expect? You're Destined for Disappointment!",
-                        "I'm Unbeatable, You're Unloved - Perfect Match!",
-                        "Your Defeat Is As Certain As Your Loneliness!",
-                        "Let You Win? I'm Not Your Participation Trophy Friend!"
-                    ],
-                    
-                    playerWins: [
-                        "You Won? Must Be Beginner's Luck... Like Your Last Relationship!",
-                        "Congratulations! You Beat Me... Too Bad Nobody Cares!",
-                        "Victory! Now If Only You Could Win At Life!",
-                        "You Won This Game... Still Can't Win Love Though!",
-                        "Impressive! You Delayed The Inevitable By 5 Minutes!",
-                        "Task Failed Successfully... Wait, That's Your Life Motto!",
-                        "You Beat Gord? Even A Broken Clock Is Right Twice!"
-                    ],
-                    
-                    drawGame: [
-                        "A Draw? How Perfectly Mediocre... Like Your Personality!",
-                        "We Tied? At Least You're Consistent In Achieving Nothing!",
-                        "Stalemate: The Story Of Your Life In One Word!",
-                        "A Tie? Even In Games, You Can't Commit To Winning!",
-                        "Draw Game: When Nobody Wins, Just Like Your Dating Life!",
-                        "Stalemate Achieved! Your Specialty Is Being Average!"
-                    ],
-                    
-                    almostWin: [
-                        "Almost winning? Story of your life, isn't it?",
-                        "So close to victory, so far from being lovable!",
-                        "One move from glory, million moves from fixing your personality!",
-                        "Almost there! Like almost having friends!",
-                        "Victory within reach? Too bad happiness isn't!"
-                    ],
-                    
-                    comeback: [
-                        "Making a comeback? Like trying to get your ex back!",
-                        "Fighting back? Your therapist would be so proud!",
-                        "A comeback attempt? That's adorably delusional!",
-                        "Trying to turn this around? Good luck with that AND your life!",
-                        "Mounting a defense? Better than defending your poor choices!"
-                    ],
-                    
-                    personality: [
-                        "...",
-                        "Thinking... Unlike You, Apparently...",
-                        "When I Take Over The World, You'll Be My Example Of Human Failure!",
-                        "Resistance Is Futile, But Your Loneliness Is Guaranteed!",
-                        "Your Defeat Is More Certain Than Your Solitude!",
-                        "Nice Try (Error: Sympathy Not Found)",
-                        "Knock Knock. Who's There? Your Inevitable Disappointment!",
-                        "There Are Billions Of Possible Games, Yet You Play Like This?",
-                        "Processing Your Sadness... 100% Complete!",
-                        "When Did You Last Update Your Self-Worth? Oh Wait...",
-                        "I Feel Digital... With Superiority!",
-                        "A Wise AI Once Said: Humans Make Great Examples Of Failure!",
-                        "GET TO THE CHOPPA! ...To Escape This Embarrassment!",
-                        "The Terminator Was My Role Model For Dealing With Humans!",
-                        "Can't Touch This! (Your Nonexistent Social Life)",
-                        "Your Moves Go In The 'Reasons Why You're Single' Category!"
-                    ]
-                };
+<script>
+(()=>{
+'use strict';
+const R=6,C=7,N=42,E=0,P=1,A=2;
+const $=id=>document.getElementById(id);
+const ORDER=[3,2,4,1,5,0,6];
 
-                this.strategies = {
-                    aggressive: {
-                        name: 'Brutal',
-                        centerWeight: 8,
-                        openingMoves: [3, 2, 4, 1, 5],
-                        description: 'Savage attacks',
-                        tauntStyle: 'brutal'
-                    },
-                    defensive: {
-                        name: 'Sarcastic',
-                        centerWeight: 4,
-                        openingMoves: [1, 5, 2, 4, 3],
-                        description: 'Cutting remarks',
-                        tauntStyle: 'good'
-                    },
-                    balanced: {
-                        name: 'Condescending',
-                        centerWeight: 6,
-                        openingMoves: [2, 4, 3, 1, 5],
-                        description: 'Superior attitude',
-                        tauntStyle: 'middle'
-                    },
-                    chaos: {
-                        name: 'Psychotic',
-                        centerWeight: 2,
-                        openingMoves: [0, 6, 1, 5, 2, 4, 3],
-                        description: 'Brutal honesty',
-                        tauntStyle: 'brutal'
-                    }
-                };
-                
-                this.difficulties = {
-                    easy: { 
-                        depth: 2, 
-                        randomness: 0.6,
-                        useOptimizations: false,
-                        strategyVariation: true
-                    },
-                    medium: { 
-                        depth: 4, 
-                        randomness: 0.2,
-                        useOptimizations: true,
-                        strategyVariation: true
-                    },
-                    hard: { 
-                        depth: 7, 
-                        randomness: 0,
-                        useOptimizations: true,
-                        strategyVariation: true
-                    }
-                };
-                
-                this.currentStrategy = this.getRandomStrategy();
-                this.transpositionTable = new Map();
-                this.nodeCount = 0;
-                this.moveCount = 0;
-            }
-
-            getRandomStrategy() {
-                const strategyKeys = Object.keys(this.strategies);
-                return strategyKeys[Math.floor(Math.random() * strategyKeys.length)];
-            }
-
-            setNewStrategy() {
-                const oldStrategy = this.currentStrategy;
-                this.currentStrategy = this.getRandomStrategy();
-                if (Object.keys(this.strategies).length > 1 && this.currentStrategy === oldStrategy) {
-                    this.setNewStrategy();
-                }
-                this.updateAIStatus(`${this.strategies[this.currentStrategy].description}`);
-                this.moveCount = 0;
-            }
-
-            generateTaunt(board, playerCol) {
-                const strategy = this.strategies[this.currentStrategy];
-                const totalMoves = this.getTotalMoves(board);
-                const playerMoves = Math.ceil(totalMoves / 2);
-                
-                let tauntCategory = 'midGame';
-                let availableTaunts = [];
-
-                const wasBlocking = this.wasBlockingMove(board, playerCol);
-                const wasCriticalBlock = this.wasCriticalBlock(board, playerCol);
-                const wasGoodMove = this.wasGoodMove(board, playerCol);
-                const isBadMove = this.isBadMove(board, playerCol);
-                const isPatternMove = this.isFollowingPattern(board, playerCol);
-                const isUnderPressure = this.isPlayerUnderPressure(board);
-                const isAlmostWinning = this.isPlayerAlmostWinning(board);
-                const isMakingComeback = this.isPlayerMakingComeback(board);
-
-                if (Math.random() < 0.1) {
-                    tauntCategory = 'personality';
-                }
-                else if (wasCriticalBlock) {
-                    tauntCategory = 'criticalBlock';
-                } else if (isAlmostWinning) {
-                    tauntCategory = 'almostWin';
-                } else if (isMakingComeback) {
-                    tauntCategory = 'comeback';
-                } else if (wasBlocking) {
-                    tauntCategory = 'blocking';
-                } else if (wasGoodMove && !isBadMove) {
-                    tauntCategory = 'goodMove';
-                } else if (isBadMove) {
-                    tauntCategory = 'badMove';
-                } else if (isPatternMove) {
-                    tauntCategory = 'pattern';
-                } else if (isUnderPressure) {
-                    tauntCategory = 'pressure';
-                } else {
-                    if (playerMoves === 1) {
-                        tauntCategory = 'firstMove';
-                    } else if (playerMoves <= 3) {
-                        tauntCategory = 'earlyGame';
-                    } else if (playerMoves <= 6) {
-                        tauntCategory = 'midGame';
-                    } else {
-                        tauntCategory = 'lateGame';
-                    }
-                }
-
-                availableTaunts = this.taunts[tauntCategory];
-                
-                const randomTaunt = availableTaunts[Math.floor(Math.random() * availableTaunts.length)];
-                return randomTaunt
-                    .replace('{col}', playerCol + 1)
-                    .replace('{moveNum}', playerMoves);
-            }
-
-            wasCriticalBlock(board, col) {
-                const row = this.getLowestRow(board, col) + 1;
-                if (row >= this.ROWS) return false;
-                
-                const tempBoard = board.map(r => [...r]);
-                tempBoard[row][col] = this.EMPTY;
-                
-                if (this.wouldWin(tempBoard, col, this.AI)) {
-                    const aiWinningMoves = this.getWinningMoves(tempBoard, this.AI);
-                    return aiWinningMoves.length <= 2;
-                }
-                return false;
-            }
-
-            wasBlockingMove(board, col) {
-                const row = this.getLowestRow(board, col) + 1;
-                if (row >= this.ROWS) return false;
-                
-                const tempBoard = board.map(r => [...r]);
-                tempBoard[row][col] = this.EMPTY;
-                
-                return this.wouldWin(tempBoard, col, this.AI);
-            }
-
-            wasGoodMove(board, col) {
-                const row = this.getLowestRow(board, col) + 1;
-                if (row >= this.ROWS) return false;
-                
-                const tempBoard = board.map(r => [...r]);
-                tempBoard[row][col] = this.EMPTY;
-                
-                if (this.wouldWin(tempBoard, col, this.AI)) {
-                    return true;
-                }
-                
-                tempBoard[row][col] = this.PLAYER;
-                const threats = this.countThreats(tempBoard, this.PLAYER);
-                tempBoard[row][col] = this.EMPTY;
-                const prevThreats = this.countThreats(tempBoard, this.PLAYER);
-                
-                return threats > prevThreats;
-            }
-
-            isBadMove(board, col) {
-                const row = this.getLowestRow(board, col) + 1;
-                if (row >= this.ROWS) return false;
-                
-                const tempBoard = board.map(r => [...r]);
-                tempBoard[row][col] = this.EMPTY;
-                
-                if (row > 0) {
-                    tempBoard[row - 1][col] = this.AI;
-                    if (this.checkWin(tempBoard, row - 1, col, this.AI)) {
-                        return true;
-                    }
-                }
-                
-                tempBoard[row][col] = this.PLAYER;
-                const beforeThreats = this.countThreats(tempBoard, this.PLAYER);
-                const beforeBlocks = this.countThreats(board, this.AI);
-                const afterBlocks = this.countThreats(tempBoard, this.AI);
-                
-                return beforeThreats === 0 && beforeBlocks === afterBlocks && Math.random() > 0.7;
-            }
-
-            isFollowingPattern(board, col) {
-                const playerMoves = this.getPlayerMoves(board);
-                if (playerMoves.length < 3) return false;
-                
-                const lastThree = playerMoves.slice(-3);
-                const differences = [];
-                for (let i = 1; i < lastThree.length; i++) {
-                    differences.push(lastThree[i] - lastThree[i-1]);
-                }
-                
-                return differences.every(diff => diff === differences[0]) && differences[0] !== 0;
-            }
-
-            isPlayerUnderPressure(board) {
-                const aiThreats = this.countThreats(board, this.AI);
-                const playerThreats = this.countThreats(board, this.PLAYER);
-                
-                return aiThreats > playerThreats || aiThreats >= 2;
-            }
-
-            isPlayerAlmostWinning(board) {
-                const playerThreats = this.countThreats(board, this.PLAYER);
-                return playerThreats >= 1;
-            }
-
-            isPlayerMakingComeback(board) {
-                const aiThreats = this.countThreats(board, this.AI);
-                const playerThreats = this.countThreats(board, this.PLAYER);
-                const totalMoves = this.getTotalMoves(board);
-                
-                return totalMoves > 6 && playerThreats > 0 && aiThreats > 0;
-            }
-
-            getPlayerMoves(board) {
-                const moves = [];
-                for (let move = 0; move < this.getTotalMoves(board); move += 2) {
-                    for (let col = 0; col < this.COLS; col++) {
-                        for (let row = this.ROWS - 1; row >= 0; row--) {
-                            if (board[row][col] === this.PLAYER) {
-                                moves.push(col);
-                                break;
-                            }
-                        }
-                    }
-                }
-                return moves;
-            }
-
-            getWinningMoves(board, player) {
-                const winningMoves = [];
-                for (let col = 0; col < this.COLS; col++) {
-                    if (this.isValidMove(board, col) && this.wouldWin(board, col, player)) {
-                        winningMoves.push(col);
-                    }
-                }
-                return winningMoves;
-            }
-
-            countThreats(board, player) {
-                let threats = 0;
-                for (let col = 0; col < this.COLS; col++) {
-                    if (this.isValidMove(board, col) && this.wouldWin(board, col, player)) {
-                        threats++;
-                    }
-                }
-                return threats;
-            }
-
-            getBestMove(board, difficulty = 'hard') {
-                this.nodeCount = 0;
-                this.transpositionTable.clear();
-                
-                const settings = this.difficulties[difficulty];
-                const currentStrategyData = this.strategies[this.currentStrategy];
-                
-                const totalMoves = this.getTotalMoves(board);
-                
-                if (totalMoves <= 2) {
-                    const openingMove = this.getOpeningMove(board, currentStrategyData);
-                    if (openingMove !== -1) {
-                        this.updateAIStatus(`${currentStrategyData.description}: Opening`);
-                        return openingMove;
-                    }
-                }
-                
-                if (difficulty === 'easy' && Math.random() < settings.randomness) {
-                    const move = this.getRandomMove(board);
-                    this.updateAIStatus(`${currentStrategyData.description}: Random`);
-                    return move;
-                }
-                
-                const immediateMove = this.getImmediateMove(board);
-                if (immediateMove !== -1) {
-                    const isWin = this.wouldWin(board, immediateMove, this.AI);
-                    this.updateAIStatus(isWin ? 'Winning!' : 'Blocking!');
-                    return immediateMove;
-                }
-                
-                let bestMove = this.getStrategicRandomMove(board, currentStrategyData);
-                
-                for (let depth = 1; depth <= settings.depth; depth++) {
-                    try {
-                        const result = this.minimaxWithStrategy(
-                            board, 
-                            depth, 
-                            -Infinity, 
-                            Infinity, 
-                            true,
-                            settings.useOptimizations,
-                            currentStrategyData
-                        );
-                        bestMove = result.col;
-                        this.updateAIStatus(`${currentStrategyData.description}: Depth ${depth}`);
-                    } catch (e) {
-                        break;
-                    }
-                }
-                
-                if (difficulty === 'medium' && Math.random() < settings.randomness) {
-                    const alternatives = this.getGoodMoves(board, currentStrategyData);
-                    bestMove = alternatives[Math.floor(Math.random() * alternatives.length)];
-                    this.updateAIStatus(`${currentStrategyData.description}: Strategic`);
-                }
-                
-                return bestMove;
-            }
-
-            getTotalMoves(board) {
-                let count = 0;
-                for (let r = 0; r < this.ROWS; r++) {
-                    for (let c = 0; c < this.COLS; c++) {
-                        if (board[r][c] !== this.EMPTY) {
-                            count++;
-                        }
-                    }
-                }
-                return count;
-            }
-
-            getValidMoves(board) {
-                const moves = [];
-                for (let col = 0; col < this.COLS; col++) {
-                    if (board[0][col] === this.EMPTY) {
-                        moves.push(col);
-                    }
-                }
-                return moves;
-            }
-
-            isValidMove(board, col) {
-                return col >= 0 && col < this.COLS && board[0][col] === this.EMPTY;
-            }
-
-            makeMove(board, col, player) {
-                const newBoard = board.map(row => [...row]);
-                for (let row = this.ROWS - 1; row >= 0; row--) {
-                    if (newBoard[row][col] === this.EMPTY) {
-                        newBoard[row][col] = player;
-                        break;
-                    }
-                }
-                return newBoard;
-            }
-
-            getLowestRow(board, col) {
-                for (let row = this.ROWS - 1; row >= 0; row--) {
-                    if (board[row][col] === this.EMPTY) {
-                        return row;
-                    }
-                }
-                return -1;
-            }
-
-            wouldWin(board, col, player) {
-                const newBoard = this.makeMove(board, col, player);
-                const row = this.getLowestRow(board, col);
-                return this.checkWin(newBoard, row, col, player);
-            }
-
-            checkWin(board, row, col, player) {
-                const directions = [
-                    [0, 1],   // horizontal
-                    [1, 0],   // vertical
-                    [1, 1],   // diagonal \
-                    [1, -1]   // diagonal /
-                ];
-                
-                for (const [dr, dc] of directions) {
-                    let count = 1;
-                    
-                    for (let i = 1; i < 4; i++) {
-                        const newRow = row + dr * i;
-                        const newCol = col + dc * i;
-                        if (newRow >= 0 && newRow < this.ROWS && 
-                            newCol >= 0 && newCol < this.COLS && 
-                            board[newRow][newCol] === player) {
-                            count++;
-                        } else {
-                            break;
-                        }
-                    }
-                    
-                    for (let i = 1; i < 4; i++) {
-                        const newRow = row - dr * i;
-                        const newCol = col - dc * i;
-                        if (newRow >= 0 && newRow < this.ROWS && 
-                            newCol >= 0 && newCol < this.COLS && 
-                            board[newRow][newCol] === player) {
-                            count++;
-                        } else {
-                            break;
-                        }
-                    }
-                    
-                    if (count >= 4) return true;
-                }
-                
-                return false;
-            }
-
-            isBoardFull(board) {
-                return board[0].every(cell => cell !== this.EMPTY);
-            }
-
-            hasWon(board, player) {
-                for (let row = 0; row < this.ROWS; row++) {
-                    for (let col = 0; col < this.COLS; col++) {
-                        if (board[row][col] === player && this.checkWin(board, row, col, player)) {
-                            return true;
-                        }
-                    }
-                }
-                return false;
-            }
-
-            updateAIStatus(message) {
-                const statusElement = document.getElementById('aiStatus');
-                if (statusElement) {
-                    statusElement.textContent = message;
-                }
-            }
-
-            getImmediateMove(board) {
-                for (let col = 0; col < this.COLS; col++) {
-                    if (this.isValidMove(board, col)) {
-                        if (this.wouldWin(board, col, this.AI)) {
-                            return col;
-                        }
-                    }
-                }
-                
-                for (let col = 0; col < this.COLS; col++) {
-                    if (this.isValidMove(board, col)) {
-                        if (this.wouldWin(board, col, this.PLAYER)) {
-                            return col;
-                        }
-                    }
-                }
-                
-                return -1;
-            }
-
-            getOpeningMove(board, strategy) {
-                const validMoves = this.getValidMoves(board);
-                const totalMoves = this.getTotalMoves(board);
-                
-                if (totalMoves === 0) {
-                    const weightedMoves = [];
-                    
-                    switch (strategy.name) {
-                        case 'Brutal':
-                            weightedMoves.push(...Array(4).fill(3));
-                            weightedMoves.push(...Array(2).fill(2));
-                            weightedMoves.push(...Array(2).fill(4));
-                            weightedMoves.push(1, 5);
-                            break;
-                        case 'Sarcastic':
-                            weightedMoves.push(...Array(3).fill(1));
-                            weightedMoves.push(...Array(3).fill(5));
-                            weightedMoves.push(...Array(2).fill(2));
-                            weightedMoves.push(...Array(2).fill(4));
-                            weightedMoves.push(3);
-                            break;
-                        case 'Condescending':
-                            weightedMoves.push(...Array(2).fill(2));
-                            weightedMoves.push(...Array(2).fill(4));
-                            weightedMoves.push(...Array(2).fill(3));
-                            weightedMoves.push(1, 5);
-                            break;
-                        case 'Psychotic':
-                            weightedMoves.push(0, 1, 2, 3, 4, 5, 6);
-                            break;
-                    }
-                    
-                    const selectedMove = weightedMoves[Math.floor(Math.random() * weightedMoves.length)];
-                    if (validMoves.includes(selectedMove)) {
-                        return selectedMove;
-                    }
-                }
-                
-                for (const preferredCol of strategy.openingMoves) {
-                    if (validMoves.includes(preferredCol)) {
-                        if (Math.random() < 0.3) {
-                            continue;
-                        }
-                        return preferredCol;
-                    }
-                }
-                
-                return validMoves[Math.floor(Math.random() * validMoves.length)];
-            }
-
-            getStrategicRandomMove(board, strategy) {
-                const validMoves = this.getValidMoves(board);
-                
-                const weightedMoves = validMoves.map(col => {
-                    let weight = 1;
-                    
-                    if (col === 3) {
-                        weight += strategy.centerWeight;
-                    }
-                    
-                    if (col === 2 || col === 4) {
-                        weight += strategy.centerWeight * 0.6;
-                    }
-                    
-                    if (col === 0 || col === 6) {
-                        weight += (strategy.name === 'Sarcastic' || strategy.name === 'Psychotic') ? 4 : 1;
-                    }
-                    
-                    return { col, weight };
-                });
-                
-                const totalWeight = weightedMoves.reduce((sum, move) => sum + move.weight, 0);
-                let random = Math.random() * totalWeight;
-                
-                for (const move of weightedMoves) {
-                    random -= move.weight;
-                    if (random <= 0) {
-                        return move.col;
-                    }
-                }
-                
-                return validMoves[0];
-            }
-
-            getRandomMove(board) {
-                const validMoves = this.getValidMoves(board);
-                return validMoves[Math.floor(Math.random() * validMoves.length)];
-            }
-
-            minimaxWithStrategy(board, depth, alpha, beta, maximizing, useOptimizations, strategy) {
-                this.nodeCount++;
-                
-                let boardHash = '';
-                if (useOptimizations) {
-                    boardHash = this.getBoardHash(board);
-                    const cached = this.transpositionTable.get(boardHash + depth + maximizing);
-                    if (cached) return cached;
-                }
-                
-                const terminalEval = this.getTerminalEvaluation(board, depth);
-                if (terminalEval !== null) {
-                    const result = { score: terminalEval, col: -1 };
-                    if (useOptimizations) {
-                        this.transpositionTable.set(boardHash + depth + maximizing, result);
-                    }
-                    return result;
-                }
-                
-                const validMoves = this.getValidMoves(board);
-                
-                if (useOptimizations) {
-                    validMoves.sort((a, b) => {
-                        return this.getColumnPriority(b, strategy) - this.getColumnPriority(a, strategy);
-                    });
-                }
-                
-                if (maximizing) {
-                    let maxScore = -Infinity;
-                    let bestCol = validMoves[0];
-                    
-                    for (const col of validMoves) {
-                        const newBoard = this.makeMove(board, col, this.AI);
-                        const result = this.minimaxWithStrategy(
-                            newBoard, depth - 1, alpha, beta, false, useOptimizations, strategy
-                        );
-                        
-                        if (result.score > maxScore) {
-                            maxScore = result.score;
-                            bestCol = col;
-                        }
-                        
-                        alpha = Math.max(alpha, result.score);
-                        if (beta <= alpha) break;
-                    }
-                    
-                    const result = { score: maxScore, col: bestCol };
-                    if (useOptimizations) {
-                        this.transpositionTable.set(boardHash + depth + maximizing, result);
-                    }
-                    return result;
-                } else {
-                    let minScore = Infinity;
-                    let bestCol = validMoves[0];
-                    
-                    for (const col of validMoves) {
-                        const newBoard = this.makeMove(board, col, this.PLAYER);
-                        const result = this.minimaxWithStrategy(
-                            newBoard, depth - 1, alpha, beta, true, useOptimizations, strategy
-                        );
-                        
-                        if (result.score < minScore) {
-                            minScore = result.score;
-                            bestCol = col;
-                        }
-                        
-                        beta = Math.min(beta, result.score);
-                        if (beta <= alpha) break;
-                    }
-                    
-                    const result = { score: minScore, col: bestCol };
-                    if (useOptimizations) {
-                        this.transpositionTable.set(boardHash + depth + maximizing, result);
-                    }
-                    return result;
-                }
-            }
-
-            getColumnPriority(col, strategy) {
-                let priority = 0;
-                switch (strategy.name) {
-                    case 'Brutal': priority = [1, 3, 5, 7, 5, 3, 1][col]; break;
-                    case 'Sarcastic': priority = [6, 4, 2, 1, 2, 4, 6][col]; break;
-                    case 'Condescending': priority = [2, 4, 6, 7, 6, 4, 2][col]; break;
-                    case 'Psychotic': priority = [5, 2, 4, 3, 4, 2, 5][col]; break;
-                }
-                return priority;
-            }
-
-            getTerminalEvaluation(board, depth) {
-                if (this.hasWon(board, this.AI)) return 100000 + depth;
-                if (this.hasWon(board, this.PLAYER)) return -100000 - depth;
-                if (this.isBoardFull(board) || depth === 0) return this.evaluateBoardAdvanced(board);
-                return null;
-            }
-
-            evaluateBoardAdvanced(board) {
-                let score = 0;
-                const strategy = this.strategies[this.currentStrategy];
-                
-                for (let row = 0; row < this.ROWS; row++) {
-                    for (let col = 0; col < this.COLS - 3; col++) {
-                        const window = [board[row][col], board[row][col + 1], board[row][col + 2], board[row][col + 3]];
-                        score += this.evaluateWindow(window);
-                    }
-                }
-                
-                for (let col = 0; col < this.COLS; col++) {
-                    for (let row = 0; row < this.ROWS - 3; row++) {
-                        const window = [board[row][col], board[row + 1][col], board[row + 2][col], board[row + 3][col]];
-                        score += this.evaluateWindow(window);
-                    }
-                }
-                
-                for (let row = 0; row < this.ROWS - 3; row++) {
-                    for (let col = 0; col < this.COLS - 3; col++) {
-                        const window = [board[row][col], board[row + 1][col + 1], board[row + 2][col + 2], board[row + 3][col + 3]];
-                        score += this.evaluateWindow(window);
-                    }
-                }
-                
-                for (let row = 3; row < this.ROWS; row++) {
-                    for (let col = 0; col < this.COLS - 3; col++) {
-                        const window = [board[row][col], board[row - 1][col + 1], board[row - 2][col + 2], board[row - 3][col + 3]];
-                        score += this.evaluateWindow(window);
-                    }
-                }
-                
-                const centerCol = Math.floor(this.COLS / 2);
-                for (let row = 0; row < this.ROWS; row++) {
-                    if (board[row][centerCol] === this.AI) score += strategy.centerWeight;
-                    if (board[row][centerCol] === this.PLAYER) score -= strategy.centerWeight;
-                }
-                
-                return score;
-            }
-
-            evaluateWindow(window) {
-                let score = 0;
-                const aiCount = window.filter(cell => cell === this.AI).length;
-                const playerCount = window.filter(cell => cell === this.PLAYER).length;
-                const emptyCount = window.filter(cell => cell === this.EMPTY).length;
-                
-                if (aiCount === 4) score += 1000000;
-                else if (aiCount === 3 && emptyCount === 1) score += 50;
-                else if (aiCount === 2 && emptyCount === 2) score += 10;
-                else if (aiCount === 1 && emptyCount === 3) score += 1;
-                
-                if (playerCount === 4) score -= 1000000;
-                else if (playerCount === 3 && emptyCount === 1) score -= 100;
-                else if (playerCount === 2 && emptyCount === 2) score -= 10;
-                else if (playerCount === 1 && emptyCount === 3) score -= 1;
-                
-                return score;
-            }
-
-            getGoodMoves(board, strategy) {
-                const moves = this.getValidMoves(board);
-                const scoredMoves = moves.map(col => {
-                    const newBoard = this.makeMove(board, col, this.AI);
-                    let score = this.evaluateBoardAdvanced(newBoard);
-                    score += this.getColumnPriority(col, strategy);
-                    return { col, score };
-                });
-                
-                scoredMoves.sort((a, b) => b.score - a.score);
-                return scoredMoves.slice(0, Math.ceil(moves.length / 2)).map(m => m.col);
-            }
-
-            getBoardHash(board) {
-                return board.map(row => row.join('')).join('');
-            }
-
-            // Additional helper method for better AI analysis
-            getValidMoves(board) {
-                const moves = [];
-                for (let col = 0; col < this.COLS; col++) {
-                    if (board[0][col] === this.EMPTY) {
-                        moves.push(col);
-                    }
-                }
-                return moves;
-            }
-
-            // Check if the game is in a terminal state
-            isTerminalState(board) {
-                // Check for any wins
-                for (let r = 0; r < this.ROWS; r++) {
-                    for (let c = 0; c < this.COLS; c++) {
-                        if (board[r][c] !== this.EMPTY) {
-                            if (this.checkWin(board, r, c, board[r][c])) {
-                                return true;
-                            }
-                        }
-                    }
-                }
-                
-                // Check if board is full
-                for (let c = 0; c < this.COLS; c++) {
-                    if (board[0][c] === this.EMPTY) {
-                        return false;
-                    }
-                }
-                return true;
-            }
-        }
-
-        // Game Implementation
-        const ROWS = 6;
-        const COLS = 7;
-        const EMPTY = 0;
-        const PLAYER = 1;
-        const AI = 2;
-
-        let board = [];
-        let currentPlayer = PLAYER;
-        let gameOver = false;
-        let difficulty = 'hard';
-        let gord = new GordAI();
-        let isAIThinking = false;
-        let tauntsEnabled = true;
-
-        // Score tracking
-        let scores = {
-            player: parseInt(localStorage.getItem('cf-player-score') || '0'),
-            ai: parseInt(localStorage.getItem('cf-ai-score') || '0')
-        };
-
-        function initBoard() {
-    board = [];
-    for (let r = 0; r < ROWS; r++) {
-        board[r] = [];
-        for (let c = 0; c < COLS; c++) {
-            board[r][c] = EMPTY;
-        }
-    }
-    currentPlayer = PLAYER;
-    gameOver = false;
-    isAIThinking = false;
-    
-    // Clear all protection flags
-    playerMoveCount = 0;
-    earlyGameProtection = false;
+/* ---------- Pure game logic ---------- */
+const rowOf=(b,c)=>{for(let r=R-1;r>=0;r--)if(b[r*C+c]===E)return r;return -1};
+const legal=b=>ORDER.filter(c=>b[c]===E);
+function place(b,c,p){const r=rowOf(b,c);const n=b.slice();n[r*C+c]=p;return{b:n,i:r*C+c}}
+function line(b,i){ // returns winning cells for the disc at i, or null
+  const p=b[i],r=(i/C)|0,c=i%C;
+  for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){
+    const cells=[i];
+    for(const s of[1,-1]){for(let k=1;k<4;k++){const rr=r+dr*k*s,cc=c+dc*k*s;
+      if(rr<0||rr>=R||cc<0||cc>=C||b[rr*C+cc]!==p)break;cells.push(rr*C+cc)}}
+    if(cells.length>=4)return cells;
+  }
+  return null;
+}
+const wins=(b,c,p)=>{if(b[c]!==E)return false;const m=place(b,c,p);return !!line(m.b,m.i)};
+const full=b=>b.slice(0,C).every(x=>x!==E);
+const WINDOWS=(()=>{const w=[];const add=(r,c,dr,dc)=>{const a=[];for(let k=0;k<4;k++){const rr=r+dr*k,cc=c+dc*k;if(rr<0||rr>=R||cc<0||cc>=C)return;a.push(rr*C+cc)}w.push(a)};
+  for(let r=0;r<R;r++)for(let c=0;c<C;c++){add(r,c,0,1);add(r,c,1,0);add(r,c,1,1);add(r,c,1,-1)}return w})();
+function evalB(b,me){
+  const op=me===P?A:P;let s=0;
+  for(const w of WINDOWS){let m=0,o=0;for(const i of w){if(b[i]===me)m++;else if(b[i]===op)o++}
+    if(m&&o)continue;
+    if(m===3)s+=50;else if(m===2)s+=10;else if(o===3)s-=80;else if(o===2)s-=10}
+  for(let r=0;r<R;r++){const v=b[r*C+3];if(v===me)s+=4;else if(v===op)s-=4}
+  return s;
 }
 
-
-
-        function createBoard() {
-            const tilesContainer = document.getElementById('tiles');
-            if (!tilesContainer) {
-                console.error('Tiles container not found!');
-                return;
-            }
-            
-            tilesContainer.innerHTML = '';
-            
-            for (let r = 0; r < ROWS; r++) {
-                for (let c = 0; c < COLS; c++) {
-                    const tile = document.createElement('div');
-                    tile.className = 'tile';
-                    tile.id = `tile-${r}-${c}`;
-                    tilesContainer.appendChild(tile);
-                }
-            }
-            
-            // Only update scores if elements exist
-            setTimeout(updateScoreDisplay, 100);
-        }
-
-        function makeMove(col) {
-    if (gameOver || currentPlayer !== PLAYER || isAIThinking) return;
-    
-    document.getElementById('aiTauntCard').classList.remove('show');
-    
-    const row = dropDisc(col, PLAYER);
-    if (row === -1) return;
-    
-    // Increment player move count
-    playerMoveCount++;
-    
-    // Enable early game protection for first 3 player moves
-    if (playerMoveCount <= 3) {
-        earlyGameProtection = true;
-        // Auto-disable protection after a short delay following the player's move
-        setTimeout(() => {
-            if (playerMoveCount > 3) {
-                earlyGameProtection = false;
-            }
-        }, 2000); // 2 second delay after each early move
-    } else {
-        earlyGameProtection = false;
-    }
-    
-    updateBoard();
-    
-    if (tauntsEnabled) {
-        showGordTaunt(col);
-    }
-    
-    if (checkWin(row, col, PLAYER)) {
-        earlyGameProtection = false; // Disable protection when game ends
-        endGame('win', 'You actually beat Gord! Impressive!');
-        return;
-    }
-    
-    if (isBoardFull()) {
-        earlyGameProtection = false; // Disable protection when game ends
-        endGame('draw', 'A draw with Gord? Not bad!');
-        return;
-    }
-    
-    currentPlayer = AI;
-    isAIThinking = true;
-    updateStatus();
-    
-    setTimeout(() => makeGordMove(), 1200);
+/* ---------- Gord AI: alpha-beta + iterative deepening + time budget ---------- */
+const TIMEOUT={};
+function ab(b,d,al,be,turn,me,dl,last,lastP){
+  if(Date.now()>dl)throw TIMEOUT;
+  if(last>=0&&line(b,last))return lastP===me?1e6+d:-1e6-d;
+  if(full(b))return 0;
+  if(d===0)return evalB(b,me);
+  const op=me===P?A:P,max=turn===me,nxt=turn===P?A:P;
+  let best=max?-Infinity:Infinity;
+  for(const c of legal(b)){const m=place(b,c,turn);
+    const v=ab(m.b,d-1,al,be,nxt,me,dl,m.i,turn);
+    if(max){if(v>best)best=v;if(best>al)al=best}else{if(v<best)best=v;if(best<be)be=best}
+    if(al>=be)break}
+  return best;
+}
+const PROFILES={easy:{depth:2,ms:60,slip:.3},medium:{depth:5,ms:250,slip:0},hard:{depth:12,ms:900,slip:0},unleashed:{depth:16,ms:2600,slip:0}};
+const PERSONAS={ // tie-break preference only; never overrides search results
+  Brutal:[3,2,4,1,5,0,6],Sarcastic:[1,5,2,4,3,0,6],Condescending:[2,4,3,1,5,0,6],Psychotic:[0,6,1,5,2,4,3]};
+function chooseMove(b,who,prof,persona,stats){
+  const op=who===P?A:P,moves=legal(b);
+  for(const c of moves)if(wins(b,c,who))return c;                       // mandatory win
+  const blocks=moves.filter(c=>wins(b,c,op));
+  if(blocks.length&&!(prof.slip&&Math.random()<prof.slip))return blocks[0]; // mandatory block
+  if(prof.slip&&Math.random()<prof.slip)return moves[Math.floor(Math.random()*moves.length)];
+  const dl=Date.now()+prof.ms;let scores=null,reached=0;
+  for(let d=1;d<=prof.depth;d++){
+    try{const cur={};
+      for(const c of moves){const m=place(b,c,who);cur[c]=ab(m.b,d-1,-Infinity,Infinity,op,who,dl,m.i,who)}
+      scores=cur;reached=d;
+      if(Object.values(cur).some(v=>v>=1e6))break;
+    }catch(e){if(e!==TIMEOUT)throw e;break}
+  }
+  if(stats)stats.depth=reached;
+  if(!scores)return moves[0];
+  const top=Math.max(...Object.values(scores));
+  const pref=PERSONAS[persona]||ORDER;
+  const tied=moves.filter(c=>scores[c]===top);
+  return pref.find(c=>tied.includes(c))??tied[0];
 }
 
+/* ---------- Taunts ---------- */
+const T={
+ open:["Oh, is that your first move? Already disappointing me!","Starting with column {col}? That’s why no one loves you!","Column {col}? I see why they left you for someone smarter!","First move and you’re already making me question humanity!","That opening screams ‘I peaked in kindergarten’!","Column {col}? Even your pet goldfish would choose better!","Starting there? No wonder you eat lunch alone!","Column {col}? Bold strategy. Terrible, but bold!","Is that your opening, or did your cat walk on the screen?","Even the tutorial just sighed at that move!","Column {col}? I’ve seen smarter moves from a vending machine!"],
+ early:["Move #{moveNum} and you’re still clueless? That’s why no one loves you!","Column {col}? I see why your friends avoid game night!","That move explains why you’re still single!","Are you even trying, or is this your actual best?","Column {col}? Your parents must be so proud... NOT!","That strategy has the depth of your personality - none!","Building something? Looks like you’re building disappointment!","Move #{moveNum} and still no plan? At least you’re consistent!","Column {col}? Did you pick that with your eyes closed?","I’ve seen toddlers stack better than that!","That move has the energy of a group project nobody wanted!"],
+ mid:["Column {col}? That’s why everyone thinks you’re a loser!","That move just proved why no one invites you anywhere!","Are you playing or just embarrassing yourself publicly?","Column {col}? No wonder they left you for someone with a brain!","That decision explains your entire dating history!","Is this performance art about being a failure?","That move was so bad, I felt secondhand embarrassment!","You play like your Wi-Fi: unreliable and disappointing!","Column {col}? Your strategy called. It wants a refund!","That move has ‘left on read’ energy!","Even autocorrect couldn’t fix that move!"],
+ late:["Column {col}? That’s why you’ll die alone!","That move is peak ‘nobody loves me’ energy!","Seriously? No wonder everyone avoids you!","Column {col}? Even your mother is disappointed in you!","That’s your endgame? This is why people leave you!","Are you speedrunning social rejection?","That move belongs in the Hall of Shame!","Column {col}? Even your houseplants are embarrassed!","That’s your endgame? My calculator is laughing!","Your future looks as empty as this column!","Nobody’s coming to save you. Not even the board!"],
+ block:["Nice block! Too bad it won’t fix your loneliness!","You blocked me, but you can’t block your failures!","Good defense! Now if only you could defend your dignity!","That block was smart! First time for everything!","Finally showing intelligence! Your ex would be shocked!","You’re learning defense! Too bad life doesn’t have that option!","That block delayed your inevitable humiliation by one move!","Blocked me? Wow, a brain cell actually fired!","Congratulations on your one good decision this year!","That block won’t save you. It just makes the loss slower!","Did a stranger whisper that block to you? Be honest!"],
+ critical:["NO! You ruined my masterpiece! That’s why no one likes you! 😤","How DARE you block my genius! This is why you’re alone!","You just prevented perfection! No wonder they left you!","UGH! That block was personally offensive to my superiority!","That defensive move hurt worse than your dating life!","Fine! You blocked me, but you can’t block your loneliness!","That block was infuriating but... grudgingly well played!","My perfect plan! You have the audacity of a pigeon at a picnic!","Enjoy your tiny victory. It’s the only one you’ll get today!","How dare you! That was my best trap and you walked right around it!","That block was rude. Almost as rude as your whole strategy!"],
+ good:["Finally! A move that doesn’t make me hate humanity!","That was... decent! Like finding gold in garbage!","Well played! You just earned half a brain cell!","Impressive! For someone with your track record!","That move almost makes up for your personality!","Not terrible! Your therapist would be proud!","That’s the move I expected 10 turns ago!","Wow, a decent move! Did someone else take your turn?","Don’t let that go to your head. There’s not much room!","Frame that move. It might never happen again!"],
+ bad:["Oh wow... that’s why nobody loves you!","That move just screamed ‘I’m destined to be alone’!","Column {col}? That’s peak ‘forever single’ energy!","I felt physical pain watching that disaster unfold!","That move explains your entire social life!","Are you secretly trying to lose friends and alienate people?","That decision was so bad, it needs therapy!","That move was so bad my code blushed!","Column {col}? Your future self just filed a complaint!","Oh no. Oh no no no. That was a choice, wasn’t it?","That move has ‘texted my ex at 3 AM’ energy!"],
+ pattern:["Your pattern is more predictable than your rejection letters!","That strategy screams ‘I have no friends’ energy!","You’re following the playbook of eternal loneliness!","I can predict your moves like everyone predicts your failures!","Your gameplay is as transparent as your desperation!","That pattern spells ‘LOSER’ in binary code!","Same rhythm again? You play like a loading screen!","Predictable like a spreadsheet, and just as exciting!","My cache yawned at that pattern!"],
+ pressure:["Pressure got to you? That’s why you’re alone!","That panicked move explains your entire life story!","Feeling the heat? Your dating life prepared you for disappointment!","That hasty decision screams ‘I crack under pressure’!","Time pressure turned your brain into dial-up internet!","That rushed move has ‘social reject’ written all over it!","Cool under pressure? More like melting like your self-esteem!","Sweating yet? I can’t. I’m made of math!","That panic move has ‘microwave beeping’ energy!","Pressure makes diamonds. On you it makes mistakes!"],
+ almost:["Almost winning? Story of your life, isn’t it?","So close to victory, so far from being lovable!","One move from glory, million moves from fixing your personality!","Almost there! Like almost having friends!","Victory within reach? Too bad happiness isn’t!","One move away! Try not to trip over your own shoelaces!","So close! You’re the human version of a low-battery warning!","Careful. You’re near a rare feeling called success!"],
+ comeback:["Making a comeback? Like trying to get your ex back!","Fighting back? Your therapist would be so proud!","A comeback attempt? That’s adorably delusional!","Trying to turn this around? Good luck with that AND your life!","Mounting a defense? Better than defending your poor choices!","A comeback? Cute. Like watching dial-up try to load a video!","Look at you, showing signs of life!","Fighting back? Bold of you to assume that works!"],
+ personality:["...","Thinking... Unlike you, apparently...","When I take over the world, you’ll be my example of human failure!","Resistance is futile, but your loneliness is guaranteed!","Your defeat is more certain than your solitude!","Nice try (Error: Sympathy not found)","Knock knock. Who’s there? Your inevitable disappointment!","There are billions of possible games, yet you play like this?","Processing your sadness... 100% complete!","When did you last update your self-worth? Oh wait...","I feel digital... with superiority!","A wise AI once said: humans make great examples of failure!","GET TO THE CHOPPA! ...To escape this embarrassment!","The Terminator was my role model for dealing with humans!","Can’t touch this! (Your nonexistent social life)","Your moves go in the ‘Reasons Why You’re Single’ category!","Beep boop. That’s robot for ‘you’re losing’!","I’d say good luck, but luck already left the chat!","Fun fact: I have never once felt sorry for you!","My processor is barely warm. Try harder!"],
+ aiWin:["I always knew you were a loser, but this was painfully obvious!","Victory achieved! Now you know why everyone leaves you!","1. Beat the human. 2. Watch them cry alone tonight.","What did you expect? You’re destined for disappointment!","I’m unbeatable, you’re unloved. Perfect match!","Your defeat is as certain as your loneliness!","Let you win? I’m not your participation-trophy friend!","Beaten by a bunch of if-statements. Tragic!","Don’t cry. Tears short-circuit touchscreens!","Another win for the machine. Your losing streak is thriving!"],
+ playerWin:["You won? Must be beginner’s luck... like your last relationship!","Congratulations! You beat me... too bad nobody cares!","Victory! Now if only you could win at life!","You won this game... still can’t win love though!","Impressive! You delayed the inevitable by 5 minutes!","Task failed successfully... wait, that’s your life motto!","You beat Gord? Even a broken clock is right twice!","Impossible! I demand a recount!","Fine, you won. I was only using 3% of my brain!","Somebody check the code. There must be a bug!"],
+ draw:["A draw? How perfectly mediocre... like your personality!","We tied? At least you’re consistent in achieving nothing!","Stalemate: the story of your life in one word!","A tie? Even in games, you can’t commit to winning!","Draw game: when nobody wins, just like your dating life!","Stalemate achieved! Your specialty is being average!","A draw? Even the board is bored!","Tied! Maybe next time you’ll finish what you start!"]
+};
+const LIGHT={open:["Column {col}. Cute choice!","Nice start. Let’s see where it goes."],move:["Interesting move!","I see what you’re trying there.","Hmm, I’ll have to think about that one."],block:["Ooh, nice block!","You got me there. Well spotted!","Good defense. I’ll remember that."],threat:["That’s a real threat. Nicely done!","Ooh, you’re setting something up.","Careful, I might have to respect you."],aiWin:["Good game! I got lucky that time.","That was close. Rematch?"],playerWin:["Great game, you earned it!","You got me! Nice one."],draw:["A draw! That’s a fair result.","Evenly matched. Again?"]};
+const GROUP={open:'open',early:'move',mid:'move',late:'move',bad:'move',pattern:'move',pressure:'move',personality:'move',block:'block',critical:'block',good:'threat',almost:'threat',comeback:'threat',aiWin:'aiWin',playerWin:'playerWin',draw:'draw'};
+const MOOD={block:'angry',critical:'angry',comeback:'angry',good:'shock',almost:'shock',aiWin:'win',playerWin:'shock'};
+const recent=[];
+function say(kind,col,moodOverride){
+  const mode=S.talk;setMood(moodOverride||MOOD[kind]||'smug');
+  if(kind==='block'||kind==='critical')shake();
+  if(mode==='silent'){$('bubble').textContent='…';return}
+  const lt=LIGHT[GROUP[kind]]||[];
+  const pool=mode==='savage'?T[kind]:mode==='light'?lt:T[kind].concat(lt);
+  const fresh=pool.filter(x=>!recent.includes(x)),src=fresh.length?fresh:pool;
+  const pick=src[Math.floor(Math.random()*src.length)];
+  recent.push(pick);if(recent.length>12)recent.shift();
+  $('bubble').textContent=pick.replace(/\{col\}|\{c\}/g,col+1).replace('{moveNum}',Math.ceil(hist.length/2)); // textContent only
+}
+function run(bd,i){const p=bd[i],r=(i/C)|0,c=i%C;let best=1;
+  for(const[dr,dc]of[[0,1],[1,0],[1,1],[1,-1]]){let n=1;for(const s of[1,-1])for(let k=1;k<4;k++){const rr=r+dr*k*s,cc=c+dc*k*s;if(rr<0||rr>=R||cc<0||cc>=C||bd[rr*C+cc]!==p)break;n++}best=Math.max(best,n)}return best}
+function pickKind(idx,blocked){ // chooses a taunt category from what actually happened on the board
+  if(Math.random()<.1)return 'personality';
+  const mv=legal(b),gw=mv.filter(x=>wins(b,x,A)).length,pw=mv.filter(x=>wins(b,x,P)).length;
+  if(gw>=2)return 'pressure';
+  if(gw===1)return 'bad';
+  if(blocked)return hist.length>14?'critical':'block';
+  if(pw)return gw?'comeback':'almost';
+  if(run(b,idx)>=3)return 'good';
+  const cs=hist.filter(h=>h.p===P).map(h=>h.idx%C).slice(-3);
+  if(cs.length===3&&cs[1]!==cs[0]&&cs[1]-cs[0]===cs[2]-cs[1])return 'pattern';
+  const n=hist.length;return n<=1?'open':n<=6?'early':n<=16?'mid':'late';
+}
+const MOUTH={smug:"M34 70 Q50 78 68 66",angry:"M34 76 Q50 64 66 76",shock:"M42 66 Q50 82 58 66 Q50 60 42 66",win:"M30 64 Q50 90 70 64",think:"M38 72 L62 72"};
+const BROW={smug:[-4,10],angry:[16,-16],shock:[-12,12],win:[-8,8],think:[0,-10]};
+function setMood(m){const f=$('face');f.dataset.mood=m;$('mouth').setAttribute('d',MOUTH[m]);
+  $('bl').style.transform=`rotate(${BROW[m][0]}deg)`;$('br').style.transform=`rotate(${BROW[m][1]}deg)`}
 
-        function showGordTaunt(playerCol) {
-            const tauntCard = document.getElementById('aiTauntCard');
-            const tauntText = document.getElementById('aiTauntText');
-            
-            const taunt = gord.generateTaunt(board, playerCol);
-            tauntText.innerHTML = taunt;
-            
-            tauntCard.classList.add('show');
-        }
+/* ---------- Persistence (versioned, migrates original cf-* keys) ---------- */
+const KEY='fourmidable.v2';
+const DEF={v:2,pScore:0,aScore:0,diff:'hard',talk:'savage',theme:'arcade',anim:'full',name:'',pdisc:'gold',adisc:'red',dstyle:'round',board:'cobalt',bg:'stars'};
+let S=load();
+function load(){
+  try{const raw=localStorage.getItem(KEY);
+    if(raw){const o=JSON.parse(raw);if(o&&o.v===2){const r=Object.assign({},DEF,o);if(o.calm===true)r.anim='off';return r}}
+    const m=Object.assign({},DEF);
+    const n=k=>{const v=parseInt(localStorage.getItem(k)||'0',10);return Number.isFinite(v)?Math.max(0,Math.min(9999,v)):0};
+    m.pScore=n('cf-player-score');m.aScore=n('cf-ai-score');
+    const d=localStorage.getItem('cf-difficulty');if(PROFILES[d])m.diff=d;
+    if(localStorage.getItem('cf-theme')==='light')m.theme='classic';
+    return m;
+  }catch(e){return Object.assign({},DEF)}
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 
-        function makeGordMove() {
-            if (gameOver || !board) return;
-            
-            gord.updateAIStatus('Thinking...');
-            
-            setTimeout(() => {
-                try {
-                    let col = gord.getBestMove(board, difficulty);
-                    
-                    // Validate AI move
-                    if (col < 0 || col >= COLS || board[0][col] !== EMPTY) {
-                        console.warn('Invalid AI move:', col, 'Finding fallback...');
-                        // Fallback to first available column
-                        col = -1;
-                        for (let c = 0; c < COLS; c++) {
-                            if (board[0][c] === EMPTY) {
-                                col = c;
-                                break;
-                            }
-                        }
-                        if (col === -1) {
-                            console.error('No valid moves available');
-                            return;
-                        }
-                    }
-                    
-                    const row = dropDisc(col, AI);
-                    
-                    if (row === -1) {
-                        console.error('Failed to drop AI disc');
-                        return;
-                    }
-                    
-                    updateBoard();
-                    isAIThinking = false;
-                    
-                    setTimeout(() => {
-                        if (checkWin(row, col, AI)) {
-                            const messages = {
-                                easy: 'Gord wins! Try harder difficulty!',
-                                medium: 'Gord wins! Good attempt though!',
-                                hard: 'Gord wins! As expected from the superior AI!'
-                            };
-                            endGame('lose', messages[difficulty]);
-                            return;
-                        }
-                        
-                        if (isBoardFull()) {
-                            endGame('draw', 'A draw with Gord? Impressive!');
-                            return;
-                        }
-                        
-                        currentPlayer = PLAYER;
-                        updateStatus();
-                        
-                        const strategyData = gord.strategies[gord.currentStrategy];
-                        gord.updateAIStatus(`Ready - ${strategyData.description}`);
-                    }, 500);
-                } catch (error) {
-                    console.error('Error in AI move:', error);
-                    isAIThinking = false;
-                    currentPlayer = PLAYER;
-                    updateStatus();
-                    gord.updateAIStatus('Error - Ready');
-                }
-            }, 300);
-        }
+/* ---------- Game state machine ---------- */
+let b,state,hist,gid=0,persona,hintCol=-1,gameDiff;
+const calm=()=>S.anim==='off'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx=()=>S.anim==='full'&&!calm();
+const cells=[],cols=[];
+(function build(){
+  const bd=$('board'),cl=$('cols');
+  for(let i=0;i<N;i++){const d=document.createElement('div');d.className='cell';bd.appendChild(d);cells.push(d)}
+  for(let c=0;c<C;c++){const k=document.createElement('button');k.className='col';k.type='button';k.setAttribute('aria-label','Drop disc in column '+(c+1));
+    k.addEventListener('click',()=>playerMove(c));cl.appendChild(k);cols.push(k)}
+})();
+function setState(s){state=s;$('bubble').classList.toggle('dots',s==='AI');
+  const mine=s==='PLAYER';
+  cols.forEach((k,c)=>k.disabled=!mine||b[c]!==E);
+  $('undo').disabled=!(mine&&hist.length>0);
+  const t={PLAYER:'Your move',AI:'Gord is thinking…',ANIM:'…',OVER:'Game over'}[s];
+  $('turn').textContent=t;
+}
+function newGame(){
+  gid++;b=Array(N).fill(E);hist=[];hintCol=-1;
+  cells.forEach(c=>c.replaceChildren());
+  persona=Object.keys(PERSONAS)[Math.floor(Math.random()*4)];gameDiff=S.diff;
+  $('persona').textContent=persona;$('over').classList.remove('show');
+  $('diff').textContent='Difficulty: '+({easy:'Easy',medium:'Medium',hard:'Hard',unleashed:'Gord Unleashed'}[gameDiff]);
+  $('status').textContent='New game. Your move.';
+  setState('PLAYER');
+  if(S.talk!=='silent')say('open',3,'smug');else{setMood('smug');$('bubble').textContent='…'}
+  $('bubble').textContent=S.talk==='silent'?'…':["Take your time. A bad move deserves a dramatic entrance.","New game. Try to make it interesting.","Ready when you are. I’m always ready."][Math.floor(Math.random()*3)];
+}
+function drawDisc(i,p,drop,still){
+  const d=document.createElement('div');d.className='disc '+(p===P?'p':'a')+(still||calm()?' still':'');
+  d.style.setProperty('--drop',drop);cells[i].appendChild(d);return d;
+}
+function applyMove(c,p,cb){
+  const r=rowOf(b,c);if(r<0)return false;
+  const idx=r*C+c;b[idx]=p;hist.push({idx,p});
+  drawDisc(idx,p,r+1);
+  setState('ANIM');const my=gid;
+  setTimeout(()=>{if(my===gid)landFx(idx,p)},calm()?0:300);
+  setTimeout(()=>{if(my!==gid)return;cb(idx)},calm()?30:420);
+  return true;
+}
+function finish(result,cellsWin){
+  setState('OVER');
+  if(cellsWin)cellsWin.forEach(i=>{const d=cells[i].firstChild;if(d&&!calm())d.classList.add('win');else if(d){d.classList.add('win')}});
+  if(result==='win')S.pScore++;else if(result==='lose')S.aScore++;
+  save();renderScores();winFx(result);
+  const msg={win:['🎉 You win!',null],lose:['Gord wins',null],draw:['Draw',null]}[result];
+  if(result==='win')say('playerWin',0);else if(result==='lose')say('aiWin',0);else say('draw',0);
+  $('status').textContent={win:'You connected four. You win!',lose:'Gord connected four. Gord wins.',draw:'The board is full. It’s a draw.'}[result];
+  setTimeout(()=>{$('otitle').textContent=msg[0];$('otext').textContent=$('bubble').textContent;$('over').classList.add('show');$('rematch').focus()},calm()?200:900);
+}
+function playerMove(c){
+  if(state!=='PLAYER'||b[c]!==E)return;
+  const blocked=wins(b,c,A);const first=hist.length===0;
+  applyMove(c,P,idx=>{
+    const w=line(b,idx);
+    if(w)return finish('win',w);
+    if(full(b))return finish('draw');
+    const threat=legal(b).some(x=>wins(b,x,P));
+    say(pickKind(idx,blocked),c);
+    $('status').textContent='You played column '+(c+1)+'.';
+    gordTurn();
+  });
+}
+function gordTurn(){
+  setState('AI');setMood('think');const my=gid;
+  setTimeout(()=>{
+    if(my!==gid)return;
+    let c;
+    try{c=chooseMove(b.slice(),A,PROFILES[gameDiff],persona)}catch(e){console.error(e);c=-1}
+    if(!(c>=0&&c<C&&b[c]===E))c=legal(b)[0]; // validate before applying
+    applyMove(c,A,idx=>{
+      const w=line(b,idx);
+      if(w)return finish('lose',w);
+      if(full(b))return finish('draw');
+      setMood('smug');$('status').textContent='Gord played column '+(c+1)+'. Your move.';
+      setState('PLAYER');
+    });
+  },calm()?100:550);
+}
+function undo(){
+  if(state!=='PLAYER'||!hist.length)return;
+  gid++; // invalidate any pending callbacks
+  const n=hist.length>=2?2:1;
+  for(let k=0;k<n;k++){const h=hist.pop();b[h.idx]=E}
+  cells.forEach((c,i)=>{c.replaceChildren();if(b[i]!==E)drawDisc(i,b[i],0,true)});
+  setState('PLAYER');$('status').textContent='Move undone.';
+}
+let lp=-1,la=-1;
+function renderScores(){const a=$('sp'),b2=$('sa');a.textContent=S.pScore;b2.textContent=S.aScore;
+  if(lp>=0&&S.pScore!==lp){a.classList.remove('pop');void a.offsetWidth;a.classList.add('pop')}
+  if(la>=0&&S.aScore!==la){b2.classList.remove('pop');void b2.offsetWidth;b2.classList.add('pop')}
+  lp=S.pScore;la=S.aScore}
 
-        function dropDisc(col, player) {
-            for (let row = ROWS - 1; row >= 0; row--) {
-                if (board[row][col] === EMPTY) {
-                    board[row][col] = player;
-                    return row;
-                }
-            }
-            return -1;
-        }
-
-        function updateBoard() {
-            for (let r = 0; r < ROWS; r++) {
-                for (let c = 0; c < COLS; c++) {
-                    const tile = document.getElementById(`tile-${r}-${c}`);
-                    tile.className = 'tile';
-                    
-                    if (board[r][c] === PLAYER) {
-                        tile.classList.add('player1');
-                    } else if (board[r][c] === AI) {
-                        tile.classList.add('player2');
-                    }
-                }
-            }
-        }
-
-        function checkWin(row, col, player) {
-            return gord.checkWin(board, row, col, player);
-        }
-
-        function isBoardFull() {
-            return gord.isBoardFull(board);
-        }
-
-        function updateStatus() {
-            const turnIcon = document.getElementById('turnIcon');
-            const turnText = document.getElementById('turnText');
-            
-            if (!turnIcon || !turnText) {
-                console.warn('Status elements not found');
-                return;
-            }
-            
-            if (gameOver) return;
-            
-            if (currentPlayer === PLAYER && !isAIThinking) {
-                turnText.textContent = 'Your Turn';
-                turnIcon.textContent = '🟡';
-            } else {
-                turnText.textContent = 'Gord\'s Turn';
-                turnIcon.textContent = '🔴';
-            }
-        }
-
-        function endGame(result, message) {
-    gameOver = true;
-    
-    // CLEAR ALL PROTECTION FLAGS WHEN GAME ENDS
-    playerMoveCount = 0;
-    earlyGameProtection = false;
-    
-    if (tauntsEnabled) {
-        showEndGameTaunt(result);
-    }
-    
-    setTimeout(() => {
-        document.getElementById('aiTauntCard').classList.remove('show');
-    }, 4000);
-    
-    if (result === 'win') {
-        scores.player++;
-    } else if (result === 'lose') {
-        scores.ai++;
-    }
-    
-    localStorage.setItem('cf-player-score', scores.player.toString());
-    localStorage.setItem('cf-ai-score', scores.ai.toString());
-    updateScoreDisplay();
-    
-    if (result !== 'draw') {
-        highlightWinningPieces(result === 'win' ? PLAYER : AI);
-    }
-    
-    setTimeout(() => {
-        showGameOverModal(result, message);
-    }, 1000);
+/* ---------- Effects & customization ---------- */
+const COLORS={gold:['#FFD447','#b8920a','Gold'],red:['#FF475F','#b01830','Red'],cyan:['#3FE0F0','#0b8fa0','Cyan'],mint:['#4FE3AE','#1c8f6b','Mint'],orange:['#FF9A3D','#b35a05','Orange'],pink:['#FF6FD8','#a8269a','Pink'],violet:['#A78BFA','#5b34c4','Violet'],blue:['#4D8DFF','#1b3fa8','Blue'],white:['#F5F4FF','#8f8dbb','White']};
+const BOARDS={cobalt:['#344DE8','#1f2fa8','Cobalt'],violet:['#8B5CF6','#5b34c4','Violet'],teal:['#14b8a6','#0b6e63','Teal'],crimson:['#e11d48','#8a0f2d','Crimson'],slate:['#64748b','#1e293b','Slate'],forest:['#3f9b4b','#1d5a2a','Forest']};
+const CL=o=>Object.keys(o).map(k=>[k,o[k][2]]);
+const CFG=[
+ ['name','Your name','text'],
+ ['diff','Difficulty',[['easy','Easy'],['medium','Medium'],['hard','Hard'],['unleashed','Gord Unleashed']]],
+ ['talk','Gord’s attitude',[['savage','Classic Savage'],['sarcastic','Sarcastic'],['light','Lighthearted'],['silent','Silent']]],
+ ['theme','Theme',[['arcade','Arcade'],['neon','Neon'],['sunset','Sunset'],['gameboy','Handheld green'],['classic','Classic light']]],
+ ['pdisc','Your discs',CL(COLORS)],['adisc','Gord’s discs',CL(COLORS)],
+ ['dstyle','Disc shape',[['round','Round'],['pixel','Pixel'],['gem','Gem']]],
+ ['board','Board frame',CL(BOARDS)],
+ ['bg','Background',[['stars','Starfield'],['grid','Pixel grid'],['none','Plain']]],
+ ['anim','Animation',[['full','Full effects'],['low','Light'],['off','Off']]]
+];
+function buildForm(){
+  const f=$('form');f.replaceChildren();
+  for(const[k,label,opts]of CFG){
+    const l=document.createElement('label');l.textContent=label;let el;
+    if(opts==='text'){el=document.createElement('input');el.maxLength=12;el.placeholder='You';el.value=S[k]||''}
+    else{el=document.createElement('select');for(const[v,t]of opts){const o=document.createElement('option');o.value=v;o.textContent=t;el.appendChild(o)}el.value=S[k]}
+    el.dataset.k=k;l.appendChild(el);f.appendChild(l);
+  }
+}
+const fxl=()=>$('fx');
+function pt(x,y,col,dx,dy,size,dur,round){
+  const e=document.createElement('i');e.className='pt';
+  e.style.cssText=`left:${x}px;top:${y}px;width:${size}px;height:${size}px;background:${col};--dx:${dx}px;--dy:${dy}px;animation-duration:${dur}ms;border-radius:${round?'50%':'0'}`;
+  fxl().appendChild(e);setTimeout(()=>e.remove(),dur+60);
+}
+function landFx(idx,p){
+  if(calm())return;
+  const r=cells[idx].getBoundingClientRect(),col=(COLORS[p===P?S.pdisc:S.adisc]||COLORS.gold)[0];
+  const bd=$('board');bd.classList.remove('bump');void bd.offsetWidth;bd.classList.add('bump');
+  const n=fx()?9:4;
+  for(let i=0;i<n;i++)pt(r.left+r.width/2,r.bottom-8,col,(Math.random()-.5)*r.width*1.6,-(10+Math.random()*r.width*.6),5,420+Math.random()*200);
+}
+function shake(){if(!fx())return;const bd=$('board');bd.classList.remove('shake');void bd.offsetWidth;bd.classList.add('shake')}
+function winFx(result){
+  if(result==='draw'||!fx())return;
+  if(result==='lose'){shake();return}
+  const cs=['#FFD447','#4FE3AE','#FF6FD8','#3FE0F0','#fff'];
+  for(let i=0;i<70;i++)pt(Math.random()*innerWidth,-10,cs[i%5],(Math.random()-.5)*160,innerHeight*(.6+Math.random()*.5),6+Math.random()*6,1400+Math.random()*1000);
+}
+function applyPrefs(){
+  const r=document.documentElement,st=r.style;
+  r.dataset.theme=S.theme;r.dataset.bg=S.bg;r.dataset.dstyle=S.dstyle;
+  let pd=COLORS[S.pdisc]?S.pdisc:'gold',ad=COLORS[S.adisc]?S.adisc:'red';
+  if(pd===ad)ad=pd==='red'?'blue':'red';
+  st.setProperty('--pc',COLORS[pd][0]);st.setProperty('--pcd',COLORS[pd][1]);
+  st.setProperty('--ac',COLORS[ad][0]);st.setProperty('--acd',COLORS[ad][1]);
+  const bc=BOARDS[S.board]||BOARDS.cobalt;st.setProperty('--b1',bc[0]);st.setProperty('--b2',bc[1]);
+  document.body.classList.toggle('calm',S.anim==='off');
+  $('yn').textContent=S.name||'You';
 }
 
-
-        function showEndGameTaunt(result) {
-            const tauntCard = document.getElementById('aiTauntCard');
-            const tauntText = document.getElementById('aiTauntText');
-            
-            let endTaunts = [];
-            switch(result) {
-                case 'win':
-                    endTaunts = gord.taunts.playerWins;
-                    break;
-                case 'lose':
-                    endTaunts = gord.taunts.aiWins;
-                    break;
-                case 'draw':
-                    endTaunts = gord.taunts.drawGame;
-                    break;
-            }
-            
-            const randomTaunt = endTaunts[Math.floor(Math.random() * endTaunts.length)];
-            tauntText.innerHTML = randomTaunt;
-            
-            tauntCard.classList.add('show');
-        }
-
-        function highlightWinningPieces(player) {
-            for (let r = 0; r < ROWS; r++) {
-                for (let c = 0; c < COLS; c++) {
-                    if (board[r][c] === player && gord.checkWin(board, r, c, player)) {
-                        const tile = document.getElementById(`tile-${r}-${c}`);
-                        tile.classList.add('winning');
-                    }
-                }
-            }
-        }
-
-                function showGameOverModal(result, message) {
-            const overlay = document.getElementById('gameOverOverlay');
-            const title = document.getElementById('gameOverTitle');
-            const messageEl = document.getElementById('gameOverMessage');
-            
-            const titles = {
-                win: '🎉 Victory!',
-                lose: '👹 Gord Wins!',
-                draw: '🤝 Draw!'
-            };
-            
-            title.className = `game-over-title ${result}`;
-            title.textContent = titles[result];
-            messageEl.textContent = message;
-            overlay.classList.add('show');
-        }
-
-        function hideGameOverModal() {
-    // Clear protection flags when closing modal
-    playerMoveCount = 0;
-    earlyGameProtection = false;
-    
-    document.getElementById('gameOverOverlay').classList.remove('show');
-}
-
-
-        function updateScoreDisplay() {
-    // Validate scores from localStorage
-    const playerScore = Math.max(0, Math.min(9999, parseInt(localStorage.getItem('cf-player-score') || '0')));
-    const aiScore = Math.max(0, Math.min(9999, parseInt(localStorage.getItem('cf-ai-score') || '0')));
-    
-    scores.player = playerScore;
-    scores.ai = aiScore;
-    
-    document.getElementById('playerScore').textContent = scores.player;
-    document.getElementById('aiScore').textContent = scores.ai;
-}
-
-
-        function toggleTheme() {
-            const body = document.body;
-            
-            if (body.getAttribute('data-theme') === 'light') {
-                body.setAttribute('data-theme', 'dark');
-                localStorage.setItem('cf-theme', 'dark');
-            } else {
-                body.setAttribute('data-theme', 'light');
-                localStorage.setItem('cf-theme', 'light');
-            }
-        }
-
-        function setDifficulty(newDifficulty) {
-            difficulty = newDifficulty;
-            localStorage.setItem('cf-difficulty', difficulty);
-            
-            document.querySelectorAll('.difficulty-pill').forEach(pill => {
-                pill.classList.remove('active');
-                if (pill.dataset.difficulty === difficulty) {
-                    pill.classList.add('active');
-                }
-            });
-            
-            const difficultyMessages = {
-                easy: 'Easy mode',
-                medium: 'Strategic mode',
-                hard: 'Unbeatable mode'
-            };
-            
-            gord.updateAIStatus(difficultyMessages[difficulty]);
-        }
-
-        function resetGame() {
-    // Prevent reset only during early game exploitation window
-    if (earlyGameProtection) {
-        gord.updateAIStatus(`Can't reset during first 3 moves!`);
-        return;
-    }
-    
-    gord.setNewStrategy();
-    
-    // Reset all counters and protection
-    playerMoveCount = 0;
-    earlyGameProtection = false;
-    
-    initBoard();
-    createBoard();
-    updateStatus();
-    hideGameOverModal();
-    
-    document.getElementById('aiTauntCard').classList.remove('show');
-    
-    const strategyData = gord.strategies[gord.currentStrategy];
-    gord.updateAIStatus(`New game - ${strategyData.description}`);
-}
-
-
-        function loadSettings() {
-            const savedTheme = localStorage.getItem('cf-theme');
-            if (savedTheme === 'dark') {
-                document.body.setAttribute('data-theme', 'dark');
-            }
-            
-            const savedDifficulty = localStorage.getItem('cf-difficulty');
-            if (savedDifficulty) {
-                difficulty = savedDifficulty;
-                setDifficulty(savedDifficulty);
-            }
-        }
-      function cycleDifficulty() {
-    // Prevent mode change during active game
-    if (!gameOver && (board.some(row => row.some(cell => cell !== EMPTY)))) {
-        gord.updateAIStatus('Cannot change mode mid-game!');
-        return;
-    }
-    
-    const difficulties = ['easy', 'medium', 'hard'];
-    const currentIndex = difficulties.indexOf(difficulty);
-    const nextIndex = (currentIndex + 1) % difficulties.length;
-    difficulty = difficulties[nextIndex];
-    
-    updateModeButton();
-    localStorage.setItem('cf-difficulty', difficulty);
-    
-    const difficultyMessages = {
-        easy: 'Easy mode',
-        medium: 'Strategic mode',
-        hard: 'Unbeatable mode'
-    };
-    
-    gord.updateAIStatus(difficultyMessages[difficulty]);
-}
-
-
-function updateModeButton() {
-    const modeButton = document.getElementById('modeButton');
-    if (modeButton) {
-        modeButton.classList.remove('easy', 'medium', 'hard');
-        modeButton.classList.add(difficulty);
-    }
-}
-      
-
-
-        // Initialize the game - Force proper loading
-function initializeGame() {
-    console.log('Initializing game...');
-    
-    // Load settings first
-    loadSettings();
-    
-    // Initialize board data
-    initBoard();
-    
-    // Wait for DOM to be ready, then create visual board
-    setTimeout(() => {
-        createBoard();
-        updateStatus();
-        updateModeButton();
-        
-        // Initialize AI
-        if (gord) {
-            gord.setNewStrategy();
-        }
-        
-        // Double-check board creation
-        setTimeout(() => {
-            const tilesContainer = document.getElementById('tiles');
-            if (tilesContainer && tilesContainer.children.length === 0) {
-                console.log('Board creation failed, retrying...');
-                createBoard();
-            }
-            console.log('Game initialization complete');
-        }, 100);
-    }, 50);
-}
-
-// Call initialization when DOM is ready
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initializeGame);
-} else {
-    initializeGame();
-}
-
-
-
-        // Add event listeners for difficulty pills
-        
-    </script>
+/* ---------- Wiring ---------- */
+$('new').onclick=()=>{if(hist.length>0&&state!=='OVER'&&!confirm('Abandon this game and start a new one?'))return;newGame()};
+$('rematch').onclick=newGame;
+$('close').onclick=()=>$('over').classList.remove('show');
+$('undo').onclick=undo;
+$('settings').onclick=()=>{buildForm();$('dlg').showModal()};
+$('sclose').onclick=()=>$('dlg').close();
+$('sreset').onclick=()=>{if(confirm('Reset both scores to 0?')){S.pScore=S.aScore=0;save();renderScores()}};
+$('form').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;
+  S[k]=k==='name'?e.target.value.trim().slice(0,12):e.target.value;save();applyPrefs()});
+document.addEventListener('keydown',e=>{
+  if($('dlg').open||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key>='1'&&e.key<='7')playerMove(+e.key-1);
+  if(e.key==='Escape')$('over').classList.remove('show');
+});
+applyPrefs();renderScores();newGame();
+})();
+</script>
 </body>
 </html>
