@@ -1,0 +1,697 @@
+LOVEHOLIDAYS CUSTOMER SERVICE TRAINING NOTES
+
+1\. INTRODUCTION TO THE PROCESS
+
+* Loveholidays provides holiday packages and related travel services.
+
+* The company deals with hotels, flights, airport transfers, car parking, insurance and other travel-related services.
+
+* The customer service team mainly handles customer queries before departure.
+
+* Our process primarily focuses on amendments, booking queries, flight-related questions, payments, transfers, hotels and general customer assistance.
+
+* We generally do not handle post-holiday complaints or customers who are already at their holiday destination. These are handled by specialist departments.
+
+### Main departments and teams
+
+* Assisted Bookings: Helps customers with new bookings and assisted reservations.
+
+* Amendments: Handles changes to existing holiday bookings.
+
+* Aviation / Flights: Handles flight-related queries and eligible flight amendments.
+
+* Supplier Reallocation: Handles supplier-related booking issues and reallocations.
+
+* Customer Service: Handles general customer queries and pre-departure support.
+
+* Quality Assurance: Monitors customer interactions and service quality.
+
+* Training: Provides process and product training.
+
+* Credit Control: Handles payment-related issues and certain refund queries.
+
+* Post Travel: Handles complaints and issues after the holiday has been completed.
+
+* On Holiday Support (OHS): Helps customers who are currently on holiday and require assistance.
+
+* In Resort Support (IRS): Handles issues that arise while customers are at their holiday destination.
+
+* MMB (Manage My Booking): Customer-facing portal where customers can view and manage eligible parts of their bookings.
+
+* Supplier Allocation: Handles supplier-related queries and booking arrangements.
+
+* Hermes Team: A team mentioned during training. Exact responsibilities need to be confirmed with the trainer.
+
+### Services offered by Loveholidays
+
+* Hotel accommodation.
+
+* Flights.
+
+* Airport transfers.
+
+* Airport parking.
+
+* Travel insurance.
+
+* Airport hotels.
+
+* Airport lounges.
+
+* Fast-track services.
+
+* Excursions and other holiday-related extras.
+
+### Important process distinction
+
+* Pre-travel: Queries and changes before the customer departs.
+
+* On-holiday: Issues while the customer is travelling or staying at the destination.
+
+* Post-travel: Complaints and issues after the holiday has ended.
+
+* Our team mainly handles pre-travel queries.
+
+* If a query belongs to another department, direct the customer to the appropriate team or follow the relevant transfer/ticket process.
+
+2\. SYSTEMS AND TOOLS USED
+
+### BABS
+
+* BABS stands for the build and booking system.
+
+* It is used to access and review customer bookings.
+
+* It contains booking information, customer details, flight information, hotel details, transfer details, payment information and supplier information.
+
+* It can be used to check the booking itinerary.
+
+* It helps identify whether a booking is managed, self-managed or hybrid.
+
+* It provides information about the supplier handling different parts of the holiday.
+
+* It may provide options for certain authorised actions, including payment and refund-related workflows.
+
+* It can be used to view flight and transfer information.
+
+* Certain flight and transfer timing details may be manually updated where the process allows.
+
+* It may also be used to generate a Virtual Credit Card (VCC) for authorised transactions.
+
+* Always follow the approved workflow before making any changes.
+
+* Do not assume that every booking action can be completed directly in BABS.
+
+### Kustomer
+
+* Kustomer is the customer relationship management (CRM) system.
+
+* It displays customer interactions and communication history.
+
+* It is used to view previous calls, chats, notes and tickets.
+
+* It is used to add notes to customer interactions.
+
+* It is used to create and update tickets.
+
+* It is used to add relevant hashtags to tickets.
+
+* It is used to record the reason for customer contact.
+
+* It is also used to select the appropriate disposition or Subject/Issue Code (SIC).
+
+* Always document the interaction properly so the next agent or department can understand what happened.
+
+### UJET
+
+* UJET is the calling platform.
+
+* It is used to receive and handle customer calls.
+
+* It supports the voice customer service process.
+
+* Follow the correct call-handling and transfer procedure.
+
+### Holidays Extra
+
+* Holidays Extra is used for airport parking-related bookings.
+
+* It may be used to add, amend or cancel eligible parking reservations.
+
+* Parking-related changes should be handled through the correct portal and supplier process.
+
+### BUZZ
+
+* BUZZ is the insurance-related portal mentioned during training.
+
+* It is used for certain insurance amendment requests.
+
+* Confirm the exact portal name and workflow before making changes.
+
+### Pax Hub
+
+* Pax Hub is a front-office airline portal.
+
+* It is used for certain airline-related services and amendments.
+
+* It may allow agents to add seats or baggage and manage eligible flight-related services.
+
+* Airlines mentioned during training include:
+
+    * Aer Lingus
+
+    * Corendon
+
+    * easyJet
+
+    * Jet2.com
+
+    * SunExpress
+
+    * Vueling
+
+    * Pegasus
+
+* If a booking is cancelled in BABS, the corresponding cancellation may also need to be completed in Pax Hub to prevent unnecessary airline check-in reminders.
+
+* Always confirm the correct cancellation procedure before proceeding.
+
+### Hotel Content Viewer
+
+* Used to check hotel information and advertised facilities.
+
+* It helps confirm whether a particular service or facility is included in the hotel offering.
+
+* Check the actual hotel content before giving the customer information about facilities.
+
+* Do not promise a facility or service without confirming that it is available.
+
+### NTG / Entigy
+
+* A tool mentioned during training for checking certain flight refund details.
+
+* It is used for self-managed and hybrid flight bookings, according to the notes.
+
+* It is not generally used for managed flights.
+
+* Enter the booking reference to check the relevant information.
+
+* A negative amount may indicate a potential refundable balance, but confirm the meaning with the trainer before interpreting it.
+
+### Other tools and platforms
+
+* Slack: Used for internal communication and escalation, including amendment follow-ups.
+
+* Microsoft Teams: Used for internal communication and obtaining OTPs or assistance.
+
+* Chrome Company Links: Used to access approved company and supplier portals.
+
+* LastPass: Mentioned for accessing supplier details and credentials.
+
+* Supplier portals: Jumbo, W2M and Elevate were mentioned during training.
+
+* Company Links / CX Update Hub: Used to access company process updates.
+
+* Agent Aura: An extension/tool mentioned for helping agents draft chat responses.
+
+* Velox: A tool or widget mentioned during training. Exact name and purpose need confirmation.
+
+3\. DATA PROTECTION AND CUSTOMER VERIFICATION (DPA)
+
+### What is DPA?
+
+* DPA stands for Data Protection Act.
+
+* It is the process of verifying the customer's identity before discussing or changing booking information.
+
+* Customer information must not be disclosed before the required verification has been completed.
+
+* Always follow the current company verification script and requirements.
+
+### Details used for verification
+
+The training notes mention the following details:
+
+* Lead passenger's first and last name.
+
+* Registered email address.
+
+* Registered phone number.
+
+* Billing address and postcode.
+
+* Departure date and year.
+
+* Last four digits of the payment card used for the booking.
+
+* The notes mention asking the customer to confirm three details from a set of five or six.
+
+* The exact number and combination must be confirmed against the current DPA procedure.
+
+* Do not assume that providing a booking reference alone is sufficient verification.
+
+### Lead passenger
+
+* The lead passenger is the main person associated with the booking.
+
+* The lead passenger generally has authority to manage the booking, subject to company policy.
+
+* If another passenger contacts customer service, check whether they are authorised to discuss or amend the booking.
+
+* If the lead passenger's authorisation is required, obtain it through the approved process.
+
+* Do not disclose booking information to an unauthorised passenger.
+
+### Security questions and booking notes
+
+* A lead passenger may have a security question or answer recorded in the booking notes.
+
+* Examples could include a pet's name or a family member's name.
+
+* These details may be used as an additional security measure.
+
+* Always follow the exact procedure for checking and using security answers.
+
+### Recording DPA in Kustomer
+
+* Once verification is successful, document the result in the interaction.
+
+* Add a note confirming that DPA has been cleared.
+
+* Include the relevant date and time where required.
+
+* If transferring the customer, make sure the receiving team can see that verification has been completed.
+
+* Add the relevant call or interaction reference where applicable.
+
+### Important reminders
+
+* Never disclose personal booking details before verification.
+
+* Never bypass DPA because the customer sounds genuine or is in a hurry.
+
+* If verification fails, follow the approved procedure.
+
+* If there is suspected unauthorised activity, do not make changes to the booking until the situation has been reviewed.
+
+* Do not change booking details simply because someone claims to be a family member or another passenger.
+
+4\. CUSTOMER SERVICE CALL FLOW
+
+### Opening the call
+
+* Start with a professional greeting.
+
+* Mention the company name.
+
+* Introduce yourself.
+
+* Ask the customer how you can help.
+
+Example:
+
+"Thank you for calling Loveholidays. My name is \[Name\]. How may I help you today?"
+
+### Understanding the query
+
+* Listen carefully to the customer's concern.
+
+* Allow the customer to explain the issue.
+
+* Identify the booking reference.
+
+* Understand what the customer wants to achieve.
+
+* Check the booking in BABS.
+
+* Review previous interactions in Kustomer if necessary.
+
+* Identify whether the query belongs to your team or another department.
+
+### Verification
+
+* Complete DPA before discussing protected booking information.
+
+* Follow the approved security procedure.
+
+* Record successful verification in Kustomer.
+
+### Handling the query
+
+* Explain the available options clearly.
+
+* Check the booking terms and supplier conditions.
+
+* Do not make promises before confirming the information.
+
+* If the query requires another department, follow the correct transfer or ticket procedure.
+
+* Keep the customer updated while checking information.
+
+### Putting a customer on hold
+
+* Inform the customer before placing them on hold.
+
+* Explain briefly why you need to check something.
+
+* Follow the approved hold script.
+
+* The training notes mention hold periods of approximately three to five minutes, but confirm the actual company procedure.
+
+* Return to the customer and provide an update if more time is needed.
+
+### Closing the call
+
+* Summarise what has been done.
+
+* Explain whether a ticket has been raised or whether another team will follow up.
+
+* Ask whether the customer needs help with anything else.
+
+* Close politely.
+
+Example:
+
+"Is there anything else I can help you with today? Thank you for contacting Loveholidays. Have a great day."
+
+### Important call-handling points
+
+* Avoid addressing customers as Mr or Mrs unless they prefer it.
+
+* Be polite and professional.
+
+* Do not interrupt the customer unnecessarily.
+
+* Do not give unconfirmed information.
+
+* Do not promise a refund, amendment or compensation unless it has been confirmed.
+
+* Keep notes clear and relevant.
+
+* Complete the correct disposition after the call.
+
+5\. CHAT HANDLING PROCESS
+
+### General chat guidelines
+
+* Maintain a professional and friendly tone.
+
+* Use approved templates and quick replies where available.
+
+* Do not use unnecessary emojis.
+
+* Keep messages clear and easy to understand.
+
+* Do not send long explanations when a short answer is sufficient.
+
+* Check the booking and previous interaction history before responding.
+
+* Follow the required verification process before sharing protected information.
+
+### Chat greetings
+
+* Use the approved greeting template.
+
+* Introduce yourself where required.
+
+* Ask how you can assist the customer.
+
+### During the conversation
+
+* Acknowledge the customer's concern.
+
+* Ask relevant questions.
+
+* Provide updates while checking the booking.
+
+* Avoid leaving the customer without a response.
+
+* Use approved hashtags or quick replies where appropriate.
+
+* Agent Aura may help draft or improve responses, but always review the message before sending it.
+
+### Customer not responding
+
+* The training notes mention sending a follow-up message after approximately two minutes.
+
+* If the customer still does not respond, another follow-up may be required.
+
+* The notes also mention snoozing the conversation.
+
+* There are conflicting timings in the notes, including two-minute and three-minute intervals.
+
+* Confirm the current chat inactivity and snooze procedure with the trainer.
+
+### Chat security
+
+* Do not share booking information without completing the required verification.
+
+* If the customer is not the lead passenger, follow the authorisation process.
+
+* Confirm the exact chat-specific DPA rules with the trainer.
+
+* Do not assume that chat conversations are exempt from data protection requirements.
+
+### Chat closure
+
+* Summarise the information provided.
+
+* Confirm whether further action is required.
+
+* Use the approved closing template.
+
+* Complete the correct disposition and interaction notes.
+
+6\. KUSTOMER TICKETS, NOTES AND HASHTAGS
+
+### Why tickets are created
+
+* Tickets are used when an issue cannot be resolved immediately.
+
+* They allow the relevant department or supplier team to investigate.
+
+* They provide a record of the customer's request and the action already taken.
+
+* They help the next agent understand the situation without asking the customer to repeat everything.
+
+### Information to include in a ticket
+
+* Booking reference.
+
+* Lead passenger's name.
+
+* Customer's issue.
+
+* What the customer is requesting.
+
+* Actions already taken.
+
+* Relevant supplier information.
+
+* Departure date.
+
+* Any important deadlines or urgency.
+
+* Relevant interaction details.
+
+* Customer contact information where required and permitted.
+
+### Amendment-related hashtags
+
+* The notes mention hashtags such as:
+
+    * #CS quote accepted
+
+    * #amendment changed
+
+    * #amendment chaser
+
+* These are used for specific amendment-related workflows.
+
+* Always use the exact hashtag required by the current process.
+
+### Amendment chaser
+
+* An amendment chaser is used when the customer has already requested a change but has not received an update.
+
+* Locate the existing ticket.
+
+* Review the previous request.
+
+* Add the appropriate chaser hashtag or follow-up action.
+
+* Do not create a duplicate ticket unnecessarily.
+
+* The notes mention a possible one-day turnaround, but confirm the actual service-level agreement (SLA).
+
+### Disposition / SIC
+
+* SIC means Subject/Issue Code.
+
+* It is used to categorise the reason for the customer interaction.
+
+* Select the correct category after the call or chat.
+
+* Complete the required fields.
+
+* Confirm the interaction using the relevant green tick or OK option.
+
+* Make sure the notes accurately reflect what happened.
+
+### Important reminders
+
+* Do not mark an issue as resolved if the relevant department has not yet responded.
+
+* Do not create duplicate tickets without a reason.
+
+* Make sure the ticket contains enough information for another team to take action.
+
+* Follow the correct escalation procedure.
+
+7\. TYPES OF BOOKINGS
+
+### Managed booking
+
+* A managed booking is one where Loveholidays manages the relevant flight arrangements.
+
+* Eligible flight-related changes may be handled by the Loveholidays team.
+
+* Follow the managed-flight process in BABS.
+
+* Do not assume that every flight change is automatically permitted.
+
+### Self-managed booking
+
+* A self-managed booking is one where the airline manages the flight arrangements directly.
+
+* The customer may need to contact the airline for certain flight-related changes.
+
+* Loveholidays may still be able to provide guidance or raise an appropriate ticket.
+
+* Check the booking information before advising the customer.
+
+### Hybrid booking
+
+* A hybrid booking combines different management arrangements.
+
+* For example, one flight component may be managed by Loveholidays while another is self-managed.
+
+* Check each flight segment separately.
+
+* Do not assume that the same rules apply to every part of the booking.
+
+### Why booking type matters
+
+* It determines who is responsible for managing certain changes.
+
+* It affects where the customer needs to be directed.
+
+* It helps determine whether an amendment can be handled internally or requires airline involvement.
+
+* Always check the booking type before advising the customer.
+
+8\. BOARD BASIS AND HOTEL MEAL PLANS
+
+### Room only
+
+* The customer receives accommodation only.
+
+* Meals are not included.
+
+### Self-catering
+
+* The room or accommodation generally includes kitchen facilities.
+
+* Customers prepare their own meals.
+
+* Cooking equipment and utensils depend on the property.
+
+### Bed and breakfast (B&B)
+
+* Breakfast is included.
+
+* Lunch and dinner are generally not included unless specifically stated.
+
+### Half board
+
+* Usually includes breakfast and one additional meal.
+
+* The additional meal is commonly dinner, but arrangements can vary by property.
+
+### Full board
+
+* Generally includes breakfast, lunch and dinner.
+
+* Drinks and additional services may not be included.
+
+### All-inclusive
+
+* Usually includes meals and selected drinks.
+
+* Some hotels also include selected activities or facilities.
+
+* Not every facility is necessarily included.
+
+* Spa services, premium drinks, certain restaurants and other services may have additional charges.
+
+* Always check the hotel's actual inclusions.
+
+### Important reminder
+
+* Do not assume that every hotel offers the same facilities under the same board basis.
+
+* Check the booking details and Hotel Content Viewer before advising the customer.
+
+9\. PAYMENTS AND REFUNDS
+
+### Payment methods
+
+* Customers may pay the full booking amount at once.
+
+* Some bookings allow instalments or partial payments.
+
+* Payment schedules depend on the booking terms.
+
+* The training notes mention that the final payment should be completed at least ten days before departure.
+
+* Always check the actual payment schedule shown on the booking.
+
+### Final payment date
+
+* The final payment date is determined by the booking's payment terms.
+
+* Do not assume that the payment deadline changes simply because a customer has new booking terms.
+
+* Check BABS for the correct amount and deadline.
+
+### Virtual Credit Card (VCC)
+
+* A Virtual Credit Card is a temporary payment method used for certain authorised supplier transactions.
+
+* It may be generated through BABS.
+
+* The training notes mention accessing the flights section and using the relevant payment or cash icon.
+
+* Enter the required amount according to the approved workflow.
+
+* Never choose an arbitrary amount or add an unapproved buffer.
+
+* Use the exact amount and process authorised for the transaction.
+
+### Refunds
+
+* Refund eligibility depends on the booking terms, supplier rules and reason for cancellation.
+
+* Some refunds may be processed through authorised BABS workflows.
+
+* The notes mention accessing the Payments tab and using the minus icon to enter an amount.
+
+* This should only be done when authorised and when the booking is eligible.
+
+* Do not promise a refund before confirming eligibility.
+
+### Refund not received
+
+* If the refund has been processed but the customer has not received it, check the available payment information.
+
+* If further investigation is required, refer the matter to
