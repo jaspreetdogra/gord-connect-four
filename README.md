@@ -1,5 +1,5 @@
 # Connect Four: Gord AI Edition
-https://jaspreetdogra.github.io/gord-connect-four/
+https://raw.githubusercontent.com/jaspreetdogra/gord-connect-four/refs/heads/main/a321351144fa2eb805954c189ec699d3.jpg
 A Connect Four game featuring Gord, an AI opponent with a savage personality and advanced gameplay algorithms.
 
 ## About the Game
